@@ -229,7 +229,7 @@ export default function Home() {
       <Hero />
 
       <section id="featured" className="wrap section">
-        <SectionTitle no="01" note="문제와 결과만 추렸습니다. 누르면 원인 분석과 조치 과정이 있는 상세 사례로 이동합니다.">
+        <SectionTitle no="01" note="주요 문제와 해결 결과를 정리했습니다. 각 사례에서 원인 분석과 조치 과정을 확인할 수 있습니다.">
           대표 성과
         </SectionTitle>
         <Bento items={featured} />
@@ -252,7 +252,7 @@ export default function Home() {
           <div className="wrap">
             <GroupTitle
               id="work-ops"
-              note="운행기록과 교통카드 데이터가 사내 DB에 들어오는 수집 환경을 운영하고 개선했습니다."
+              note="운행기록과 교통카드 데이터를 수집해 사내 DB에 저장하는 환경을 구축하고 운영했습니다."
             >
               운영 · 인프라
             </GroupTitle>
@@ -311,7 +311,7 @@ export default function Home() {
       </section>
 
       <section id="web" className="wrap section">
-        <SectionTitle no="05" note="교육 과정과 개인 시간에 만든 웹 서비스입니다.">
+        <SectionTitle no="05" note="교육 과정과 개인 프로젝트로 개발한 웹 서비스입니다.">
           이전 웹 프로젝트
         </SectionTitle>
         <ul className="web-list dim-group">
@@ -322,7 +322,7 @@ export default function Home() {
       </section>
 
       <section id="contact" className="wrap section contact" data-reveal>
-        <h2>함께 이야기해요</h2>
+        <h2>연락처</h2>
         <p className="muted">프로젝트나 협업 제안, 궁금한 점이 있다면 편하게 연락 주세요.</p>
         <div className="cta">
           <a className="btn primary" href={`mailto:${profile.email}`}>

@@ -73,7 +73,7 @@ export default function ProjectDetail() {
         <section className="wrap section">
           <h2>데모</h2>
           <p className="muted section-note">
-            실제 실행 기록을 재생하는 화면입니다. 이 사이트에서는 LLM을 실행하지 않습니다. 직접 질문해 보려면 <a href="#try">내 Claude에 설치</a>하세요.
+            실제 실행 기록을 재생한 데모입니다. 직접 질문을 입력하려면 <a href="#try">Claude에 설치</a>해 주세요.
           </p>
           {p.demos.map((d) => (
             <Demo key={d.id} demo={d} />
@@ -97,7 +97,7 @@ export default function ProjectDetail() {
 
       <section className="wrap section">
         <h2>MCP 도구 {p.toolCount}개</h2>
-        <p className="muted section-note">npm에 배포된 서버를 빌드할 때 실행해 받은 실제 목록입니다.</p>
+        <p className="muted section-note">npm에 배포된 MCP 서버에서 제공하는 도구 목록입니다.</p>
         <div className="table-wrap">
           <table className="tools">
             <thead>
