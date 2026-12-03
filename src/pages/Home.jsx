@@ -1,10 +1,9 @@
 import { Link } from "react-router-dom";
-import Bento from "../components/Bento.jsx";
 import Demo from "../components/Demo.jsx";
-import { experience, featured, heroStats, isLive, profile, skills, webProjects, workProjects } from "../data/profile.js";
+import { developmentApproach, experience, isLive, profile, skills, webProjects, workProjects } from "../data/profile.js";
 import showcase from "../generated/showcase.json";
 
-/** 첫 화면: 누구인지(이름·직무·소속·분야) → 증거 수치 → 행동 버튼. 채용 검토의 첫 몇 초에 필요한 것만 둔다. */
+/** 첫 화면에서 직무와 담당 분야를 소개하고 프로젝트로 연결한다. */
 function Hero() {
   return (
     <section id="top" className="hero wrap">
@@ -34,8 +33,11 @@ function Hero() {
         </p>
       ))}
       <div className="cta" data-reveal style={{ "--d": "280ms" }}>
-        <Link className="btn primary" to="/#featured">
-          대표 성과 보기
+        <Link className="btn primary" to="/#projects">
+          프로젝트 보기
+        </Link>
+        <Link className="btn" to="/#approach">
+          개발 방식 보기
         </Link>
         {profile.resume && (
           <a className="btn" href={profile.resume} target="_blank" rel="noopener">
@@ -46,17 +48,6 @@ function Hero() {
           연락하기
         </a>
       </div>
-      <ul className="stats dim-group">
-        {heroStats.map((s, i) => (
-          <li key={s.label} data-reveal style={{ "--d": `${340 + i * 70}ms` }}>
-            <Link to={s.to} className="spot">
-              <b>{s.value}</b>
-              <span className="stat-label">{s.label}</span>
-              <span className="stat-note">{s.note}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
@@ -151,7 +142,7 @@ function ArchMini({ flows }) {
           </li>
         ))}
       </ol>
-      {rest.length > 0 && <p className="arch-more">+ {rest.map((f) => f.title).join(", ")} 구조</p>}
+      {rest.length > 0 && <p className="arch-more">+ {rest.map((f) => f.title).join(", ")}</p>}
     </figure>
   );
 }
@@ -180,14 +171,6 @@ function WorkCard({ p, i }) {
         <span>역할</span>
         {p.role}
       </p>
-      <ul className="work-metrics">
-        {(p.metrics || []).slice(0, 2).map((m) => (
-          <li key={m.label}>
-            <b>{m.value}</b>
-            <span>{m.label}</span>
-          </li>
-        ))}
-      </ul>
       <ul className="tags">
         {p.tech.slice(0, limit).map((t) => (
           <li key={t}>{t}</li>
@@ -228,20 +211,13 @@ export default function Home() {
     <main>
       <Hero />
 
-      <section id="featured" className="wrap section">
-        <SectionTitle no="01" note="주요 문제와 해결 결과를 정리했습니다. 각 사례에서 원인 분석과 조치 과정을 확인할 수 있습니다.">
-          대표 성과
-        </SectionTitle>
-        <Bento items={featured} />
-      </section>
-
       <section id="projects" className="section projects">
         <div className="wrap">
-          <SectionTitle no="02">프로젝트</SectionTitle>
+          <SectionTitle no="01">프로젝트</SectionTitle>
           <GroupTitle id="work-app" note="현재 회사에서 맡은 사내 시스템입니다.">
             실무 프로젝트
           </GroupTitle>
-          <div className="grid-3 work-grid dim-group">
+          <div className="grid-2 work-grid dim-group">
             {apps.map((p, i) => (
               <WorkCard key={p.id} p={p} i={i} />
             ))}
@@ -252,7 +228,7 @@ export default function Home() {
           <div className="wrap">
             <GroupTitle
               id="work-ops"
-              note="운행기록과 교통카드 데이터를 수집해 사내 DB에 저장하는 환경을 구축하고 운영했습니다."
+              note="장비와 외부 시스템의 데이터를 수집해 사내 DB에 연결하는 환경을 개발하고 운영했습니다."
             >
               운영 · 인프라
             </GroupTitle>
@@ -275,6 +251,19 @@ export default function Home() {
             <FeaturedProject key={p.id} p={p} />
           ))}
         </div>
+      </section>
+
+      <section id="approach" className="wrap section">
+        <SectionTitle no="02" note={developmentApproach.summary}>개발 방식</SectionTitle>
+        <ol className="development-steps">
+          {developmentApproach.steps.map((step, i) => (
+            <li className="card" key={step.title} data-reveal style={{ "--d": `${i * 70}ms` }}>
+              <span className="development-step-no" aria-hidden="true">0{i + 1}</span>
+              <h3>{step.title}</h3>
+              <p className="muted">{step.body}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section id="experience" className="wrap section">

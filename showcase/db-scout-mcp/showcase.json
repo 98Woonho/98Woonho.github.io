@@ -7,6 +7,8 @@
   "period": "2026.11 ~",
   "tagline": "AI 에이전트의 읽기 전용 DB 조회 도구",
   "summary": "AI 에이전트가 DB 구조를 확인하고 읽기 전용 SQL로 질문에 답하도록 만든 MCP 서버와 Skill입니다. 서버에서 SQL을 검사하고 조회 범위를 제한하며, 결과 컬럼의 출처를 추적해 개인정보를 마스킹합니다.",
+  "role": "MCP 서버·Skill 개발과 패키지 배포",
+  "development": "구현과 1차 검증에는 주로 Claude Code를 활용하고, 결과물은 직접 2차 검증하며 개선합니다.",
   "tech": [
     "Java 21",
     "Spring Boot",
@@ -30,20 +32,11 @@
       "url": "https://registry.modelcontextprotocol.io/v0/servers?search=io.github.98Woonho/db-scout-mcp"
     }
   ],
-  "highlights": [
-    {
-      "value": "94개",
-      "label": "쓰기·위험 SQL 차단 테스트 사례"
-    },
-    {
-      "value": "3종 DB",
-      "label": "SQLite·MySQL·PostgreSQL 검증"
-    }
-  ],
+  "highlights": [],
   "principles": [
     {
       "title": "서버에서 읽기 전용으로 제한",
-      "body": "SQL 검사, 읽기 전용 접속, 조회 행 수와 실행 시간 제한을 적용합니다. 해석할 수 없는 SQL 구문은 실행하지 않습니다."
+      "body": "SQL 검사, 읽기 전용 접속, 조회 행 수와 실행 시간 제한을 적용합니다. 해석할 수 없는 SQL 구문은 실행하지 않습니다. SQLite·MySQL·PostgreSQL에서 동작을 확인했습니다."
     },
     {
       "title": "컬럼 출처를 추적해 개인정보 마스킹",

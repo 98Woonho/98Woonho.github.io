@@ -5,6 +5,7 @@ import ThemeToggle from "./ThemeToggle.jsx";
 
 const links = [
   ["projects", "프로젝트"],
+  ["approach", "개발 방식"],
   ["experience", "경력"],
   ["skills", "기술"],
   ["contact", "연락"],

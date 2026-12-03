@@ -40,6 +40,16 @@ export default function ProjectDetail() {
         <h1 style={{ viewTransitionName: `project-${p.id}` }}>{p.name}</h1>
         <p className="tagline">{p.tagline}</p>
         <p className="lead">{p.summary}</p>
+        <dl className="project-facts">
+          <div>
+            <dt>담당 업무</dt>
+            <dd>{p.role}</dd>
+          </div>
+          <div>
+            <dt>개발·검증</dt>
+            <dd>{p.development} <Link to="/#approach">개발 방식 보기 →</Link></dd>
+          </div>
+        </dl>
         <div className="cta">
           {p.links.map((l, i) => (
             <a key={l.url} className={`btn ${i === 0 ? "primary" : ""}`} href={l.url}>

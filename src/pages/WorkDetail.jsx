@@ -30,7 +30,7 @@ export default function WorkDetail() {
   const single = p.cases?.length === 1;
   const marks = single ? [] : marksByFlow(p);
   const hovered = hoverCase != null ? p.cases[hoverCase - 1]?.at : null;
-  // 대표 성과·흐름도 배지에서 #case-n 으로 들어오면 그 사례를 잠깐 강조한다
+  // 사례 링크나 흐름도 배지에서 #case-n 으로 들어오면 그 사례를 잠깐 강조한다
   const targetCase = (p.cases?.findIndex((c, i) => `#${c.anchor || `case-${i + 1}`}` === hash) ?? -1) + 1 || null;
   const images = (p.images || []).filter((img) => img.src);
 
@@ -57,18 +57,19 @@ export default function WorkDetail() {
         <h1 style={{ viewTransitionName: `work-${p.id}` }}>{p.name}</h1>
         <p className="tagline">{p.tagline}</p>
         <p className="lead">{p.summary}</p>
-        <p className="muted role">
-          <b>역할</b> · {p.role}
-        </p>
+        <dl className="project-facts">
+          <div>
+            <dt>담당 업무</dt>
+            <dd>{p.role}</dd>
+          </div>
+          {p.development && (
+            <div>
+              <dt>개발·검증</dt>
+              <dd>{p.development} <Link to="/#approach">개발 방식 보기 →</Link></dd>
+            </div>
+          )}
+        </dl>
         {p.validation && <p className="muted section-note">{p.validation}</p>}
-        <ul className="metrics">
-          {p.metrics.map((m, i) => (
-            <li key={m.label} data-reveal style={{ "--d": `${i * 60}ms` }}>
-              <b>{m.value}</b>
-              <span>{m.label}</span>
-            </li>
-          ))}
-        </ul>
       </section>
 
       {p.flows?.length > 0 && (
