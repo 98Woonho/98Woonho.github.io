@@ -11,7 +11,7 @@ export default function Flow({ flow, marks = {}, activeStep = null }) {
       {flow.title && <figcaption className="flow-title">{flow.title}</figcaption>}
       <ol className="flow-steps">
         {flow.steps.map((s, i) => (
-          <li key={s.label} className="flow-step" data-reveal style={{ "--d": `${i * 70}ms` }}>
+          <li key={s.label} className="flow-step">
             <div className={`flow-node ${activeStep === i ? "is-active" : ""}`}>
               {(marks[i] || []).length > 0 && (
                 <span className="flow-marks">

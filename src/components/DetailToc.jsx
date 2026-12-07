@@ -7,7 +7,7 @@ export default function DetailToc({ items }) {
     const el = document.getElementById(id);
     if (!el) return;
     e.preventDefault();
-    el.scrollIntoView({ behavior: "smooth" });
+    el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     history.replaceState(history.state, "", `#${id}`);
   };
   return (

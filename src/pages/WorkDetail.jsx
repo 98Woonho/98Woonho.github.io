@@ -44,7 +44,7 @@ export default function WorkDetail() {
   ].filter(Boolean);
 
   return (
-    <main className="detail">
+    <main id="main-content" tabIndex={-1} className="detail">
       <DetailToc key={p.id} items={toc} />
 
       <section id="overview" className="wrap detail-hero">
@@ -96,8 +96,8 @@ export default function WorkDetail() {
         <section id="highlights" className="wrap section">
           <h2>주요 작업</h2>
           <div className="grid-2">
-            {p.highlights.map((h, i) => (
-              <article key={h.title} id={h.anchor} className="card" data-reveal style={{ "--d": `${(i % 2) * 70}ms` }}>
+            {p.highlights.map((h) => (
+              <article key={h.title} id={h.anchor} className="card">
                 <h3>{h.title}</h3>
                 <p className="muted">{h.body}</p>
               </article>

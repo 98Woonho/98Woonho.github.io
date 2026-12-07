@@ -6,7 +6,7 @@ export const profile = {
   nameEn: "Woonho Lee",
   role: "Software Developer",
   // 첫 화면에서 직무와 담당 분야를 짧게 소개한다.
-  headline: ["웹과 모바일 서비스를 개발하고,", "서버와 데이터 수집 시스템을 운영합니다."],
+  headline: ["웹에서 현장까지,", "이어지는 시스템을", "만듭니다."],
   current: { org: "태영운송그룹 전산실", since: "2025.03" },
   focus: ["웹 · 모바일 풀스택", "운영 · 인프라", "AI 에이전트 도구"],
   intro: [

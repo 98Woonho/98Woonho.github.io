@@ -10,7 +10,6 @@ export default function CaseCard({ c, n, showNo = true, active = false, onHover 
     <article
       id={c.anchor || `case-${n}`}
       className={`card case ${active ? "is-active" : ""}`}
-      data-reveal
       onMouseEnter={onHover && (() => onHover(n))}
       onMouseLeave={onHover && (() => onHover(null))}
       onFocus={onHover && (() => onHover(n))}

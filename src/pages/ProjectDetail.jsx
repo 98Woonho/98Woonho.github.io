@@ -29,7 +29,7 @@ export default function ProjectDetail() {
   const { install, quality } = p;
 
   return (
-    <main className="detail">
+    <main id="main-content" tabIndex={-1} className="detail">
       <section className="wrap detail-hero">
         <Link to="/#projects" className="back">
           ← 프로젝트 목록
@@ -70,8 +70,8 @@ export default function ProjectDetail() {
       <section className="wrap section">
         <h2>설계 원칙</h2>
         <div className={p.principles.length === 2 ? "grid-2" : "grid-3"}>
-          {p.principles.map((x, i) => (
-            <article key={x.title} className="card" data-reveal style={{ "--d": `${i * 70}ms` }}>
+          {p.principles.map((x) => (
+            <article key={x.title} className="card">
               <h3>{x.title}</h3>
               <p className="muted">{x.body}</p>
             </article>
@@ -95,7 +95,7 @@ export default function ProjectDetail() {
         <h2>Skill</h2>
         <div className="grid-2">
           {p.skills.map((s) => (
-            <article key={s.name} className="card" data-reveal>
+            <article key={s.name} className="card">
               <h3>
                 <code>{s.name}</code>
               </h3>
@@ -141,7 +141,7 @@ export default function ProjectDetail() {
           {quality.conditions && <p className="muted section-note">{quality.conditions}</p>}
           {quality.metrics.length > 0 && <div className="grid-3">
             {quality.metrics.map((m) => (
-              <article key={m.value} className="card metric" data-reveal>
+              <article key={m.value} className="card metric">
                 <b>{m.value}</b>
                 <p className="muted">{m.body}</p>
               </article>

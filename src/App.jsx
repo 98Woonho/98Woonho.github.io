@@ -2,8 +2,6 @@ import { useLayoutEffect } from "react";
 import { createBrowserRouter, Navigate, Outlet, RouterProvider, useLocation } from "react-router-dom";
 import Nav from "./components/Nav.jsx";
 import Footer from "./components/Footer.jsx";
-import useReveal from "./hooks/useReveal.js";
-import useSpotlight from "./hooks/useSpotlight.js";
 import Home from "./pages/Home.jsx";
 import ProjectDetail from "./pages/ProjectDetail.jsx";
 import WorkDetail from "./pages/WorkDetail.jsx";
@@ -18,19 +16,17 @@ function ScrollManager() {
   useLayoutEffect(() => {
     const el = hash && document.getElementById(decodeURIComponent(hash.slice(1)));
     // scrollIntoView 는 최신 브라우저에서 Promise 를 돌려주므로 effect 에서 return 하면 안 된다 (React 가 cleanup 으로 호출함)
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
     else window.scrollTo({ top: 0, behavior: "instant" });
   }, [pathname, hash, key]);
   return null;
 }
 
 function Root() {
-  const { pathname } = useLocation();
-  useReveal(pathname);
-  useSpotlight();
   return (
     <>
       <ScrollManager />
+      <a className="skip-link" href="#main-content">본문으로 건너뛰기</a>
       <Nav />
       <Outlet />
       <Footer />
