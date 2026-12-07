@@ -1,7 +1,8 @@
 ﻿import { Link } from "react-router-dom";
 import Demo from "../components/Demo.jsx";
+import useDrawOnce from "../hooks/useDrawOnce.js";
 import {
-  developmentApproach, experience, isLive, profile, skills, webProjects, workProjects,
+  aiCapabilities, experience, isLive, profile, skills, webProjects, workProjects,
 } from "../data/profile.js";
 import showcase from "../generated/showcase.json";
 
@@ -15,7 +16,7 @@ function SystemMap() {
           사내 데이터베이스에 연결됩니다.
         </desc>
         <g className="map-paths" fill="none" strokeWidth="1.5">
-          <path d="M38 68H158Q174 68 174 84V144Q174 160 190 160H246" />
+          <path d="M38 68H158Q174 68 174 84V144Q174 160 190 160" />
           <path d="M38 160H246" />
           <path d="M38 252H158Q174 252 174 268V288Q174 304 190 304H338Q354 304 354 288V242" />
           <path className="map-main-path" d="M246 160H310Q326 160 326 176V184Q326 200 342 200H374" />
@@ -24,7 +25,7 @@ function SystemMap() {
           <circle cx="38" cy="68" r="5" />
           <circle cx="38" cy="160" r="5" />
           <circle cx="38" cy="252" r="5" />
-          <circle cx="174" cy="160" r="4" />
+          <circle cx="190" cy="160" r="4" />
         </g>
         <g className="map-type">
           <text x="38" y="43">웹 ERP</text>
@@ -91,13 +92,14 @@ function Status({ value }) {
 }
 
 function Architecture({ flow }) {
+  const ref = useDrawOnce();
   if (!flow) return null;
   return (
-    <figure className="architecture">
+    <figure ref={ref} className="architecture">
       <figcaption>{flow.title}</figcaption>
       <ol>
-        {flow.steps.map((step) => (
-          <li key={step.label}>
+        {flow.steps.map((step, i) => (
+          <li key={step.label} style={{ "--step": i }}>
             <b>{step.label}</b>
             {step.sub && <span>{step.sub}</span>}
           </li>
@@ -223,17 +225,26 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="approach" className="wrap section approach">
-        <SectionTitle note={developmentApproach.summary}>개발하고, 다시 확인합니다.</SectionTitle>
-        <ol className="development-steps">
-          {developmentApproach.steps.map((step, i) => (
-            <li key={step.title}>
-              <span className="development-step-no">{i + 1}</span>
-              <h3>{step.title}</h3>
-              <p className="muted">{step.body}</p>
+      <section id="approach" className="wrap section ai-capabilities">
+        <SectionTitle note={aiCapabilities.summary}>{aiCapabilities.title}</SectionTitle>
+        <ul className="capability-list">
+          {aiCapabilities.competencies.map((item) => (
+            <li key={item.title}>
+              <h3>{item.title}</h3>
+              <p className="muted">{item.body}</p>
             </li>
           ))}
-        </ol>
+        </ul>
+        <div className="ai-applications">
+          <h3>활용한 프로젝트</h3>
+          <ul>
+            {aiCapabilities.projects.map((project) => (
+              <li key={project.to}>
+                <Link className="text-link" to={project.to} viewTransition>{project.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <div className="wrap background-sections section">

@@ -2,10 +2,11 @@ import { Link, useLocation } from "react-router-dom";
 import { profile } from "../data/profile.js";
 import useActiveSection from "../hooks/useActiveSection.js";
 import ThemeToggle from "./ThemeToggle.jsx";
+import ScrollProgress from "./ScrollProgress.jsx";
 
 const links = [
   ["projects", "프로젝트"],
-  ["approach", "개발 방식"],
+  ["approach", "AI 활용 역량"],
   ["experience", "경력"],
   ["skills", "기술"],
   ["contact", "연락"],
@@ -41,6 +42,7 @@ export default function Nav() {
           <ThemeToggle />
         </div>
       </div>
+      <ScrollProgress />
     </header>
   );
 }

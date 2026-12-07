@@ -18,21 +18,28 @@ export const profile = {
   resume: "",
 };
 
-export const developmentApproach = {
-  summary: "Claude Code의 개발환경을 구성하고, 구현부터 검증까지 에이전트와 함께 작업합니다.",
-  steps: [
+export const aiCapabilities = {
+  title: "AI 에이전트를 실무 개발에 활용합니다.",
+  summary: "Claude Code를 활용해 웹·모바일 서비스와 개인 프로젝트를 개발합니다. 직접 기능과 UI를 확인하고, 작업에 맞는 스킬과 프로젝트 규칙을 구성해 요구사항에 맞는 결과물로 개선합니다.",
+  competencies: [
     {
-      title: "개발환경 구성",
-      body: "프로젝트별 CLAUDE.md에 개발 규칙과 검증 절차를 설정했습니다. ponytail, claude-security 등의 플러그인으로 개발 흐름과 보안 검토를 보완합니다.",
+      title: "요구사항을 기준으로 직접 검증",
+      body: "직접 생성·조회·수정·삭제(CRUD)를 수행하고 UI가 요구사항과 일치하는지 확인합니다. 테스트 통과 보고 후에도 요청과 다른 구현을 발견한 경험을 바탕으로, 수정 요청을 구체화합니다.",
     },
     {
-      title: "구현과 1차 검증",
-      body: "최근 프로젝트의 코드 구현과 1차 검증은 주로 Claude Code를 활용합니다. 에이전트가 구현한 결과와 검증 내용을 바탕으로 다음 작업을 진행합니다.",
+      title: "작업에 맞는 스킬 활용",
+      body: "UI 구현에는 frontend-design을, 코드 리뷰와 코드 간소화에는 ponytail 등 다양한 스킬을 활용합니다. 작업 목적에 맞는 스킬을 적용해 구현과 검토를 보완해 왔습니다.",
     },
     {
-      title: "직접 2차 검증",
-      body: "에이전트의 검증 이후 직접 결과물을 확인합니다. 확인 과정에서 드러난 문제를 다시 수정하고 검증하는 과정을 반복하며 품질을 높입니다.",
+      title: "반복되는 문제를 규칙으로 정리",
+      body: "자주 발생하는 문제는 프로젝트별 CLAUDE.md에 개발 규칙으로 남겼습니다. 같은 문제가 반복되지 않도록, 이후 작업에서도 참고할 기준을 정리하고 보완해 왔습니다.",
     },
+  ],
+  projects: [
+    { label: "ERP 웹 전환", to: "/work/erp" },
+    { label: "승무사원·관리직 모바일 앱", to: "/work/mobile-app" },
+    { label: "korea-transit-mcp", to: "/projects/korea-transit-mcp" },
+    { label: "db-scout-mcp", to: "/projects/db-scout-mcp" },
   ],
 };
 
@@ -69,7 +76,7 @@ export const skills = [
   },
   {
     group: "AI · 에이전트 도구",
-    items: ["Claude Code", "MCP SDK", "Spring AI", "JSqlParser", "Claude Skill"],
+    items: ["Claude Code", "frontend-design", "ponytail", "CLAUDE.md", "MCP SDK", "Spring AI", "JSqlParser", "Claude Skill"],
   },
   {
     group: "운영 · 배포",
@@ -112,7 +119,7 @@ export const workProjects = [
     tagline: "MiPlatform ERP를 유지보수하고, 교통안전관리와 웹메일을 웹으로 전환합니다.",
     summary: "MiPlatform·Servlet 기반 ERP의 교통사고·정비 기능을 개발·유지보수했습니다. 2026년 8월부터 팀의 ERP 웹 전환 프로젝트에서 교통안전관리와 웹메일을 담당하고 있습니다.",
     role: "교통사고·정비 개발, 웹 교통안전·웹메일 담당",
-    development: "MiPlatform 작업은 직접 개발·유지보수했습니다. 웹 ERP 구현에는 주로 Claude Code를 활용하며, 에이전트의 1차 검증 후 직접 2차 검증합니다.",
+    development: "MiPlatform 작업은 직접 개발·유지보수했습니다. 웹 ERP 구현에는 주로 Claude Code를 활용하며, 기능과 UI를 직접 확인하고 요구사항에 맞게 수정·검증합니다.",
     tech: ["Java", "Spring Boot", "React", "TypeScript", "MyBatis", "Oracle", "MiPlatform", "Servlet"],
     flows: [
       {
@@ -223,7 +230,7 @@ export const workProjects = [
     tagline: "기존 ERP와 연동하는 Flutter 앱과 Spring Boot 서버를 개발합니다.",
     summary: "승무사원과 관리직의 배차 확인, 전자결재, 급여명세, 사고 접수와 버스 위치 조회를 위한 앱입니다. 앱·서버 개발과 ERP 연동을 맡고 있으며, 앱 서버는 Accordion을 통해 배포합니다.",
     role: "앱·서버 개발, ERP 연동, 배포와 장애 대응",
-    development: "앱과 서버 구현에 주로 Claude Code를 활용합니다. 에이전트가 1차 검증한 결과물을 직접 2차 검증하며 수정·확인을 반복합니다.",
+    development: "앱과 서버 구현에 주로 Claude Code를 활용합니다. 에이전트의 검증 이후에도 기능과 UI를 직접 확인하고, 요청한 동작과 화면에 맞게 수정·검증합니다.",
     tech: ["Flutter", "Dart", "Riverpod", "Spring Boot", "Oracle", "FCM", "Accordion", "Nginx", "Rocky Linux"],
     flows: [
       {

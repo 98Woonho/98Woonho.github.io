@@ -47,7 +47,7 @@ export default function ProjectDetail() {
           </div>
           <div>
             <dt>개발·검증</dt>
-            <dd>{p.development} <Link to="/#approach">개발 방식 보기 →</Link></dd>
+            <dd>{p.development} <Link to="/#approach">AI 활용 역량 보기</Link></dd>
           </div>
         </dl>
         <div className="cta">

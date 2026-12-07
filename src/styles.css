@@ -56,6 +56,7 @@ p { margin: 0 0 12px; }
 
 /* 명료한 탐색. 메뉴 자체에는 반투명·블러 효과를 쓰지 않는다. */
 .nav { position: sticky; top: 0; z-index: 20; background: var(--bg); }
+.scroll-progress { position: absolute; inset: auto 0 0; height: 2px; background: var(--accent); transform: scaleX(var(--scroll-progress, 0)); transform-origin: left; pointer-events: none; }
 .nav-inner { display: flex; align-items: center; justify-content: space-between; height: var(--nav-height); gap: 36px; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: baseline; gap: 12px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 1.05rem; white-space: nowrap; }
 .brand span { color: var(--muted); font-weight: 400; font-size: .82rem; letter-spacing: -.02em; }
@@ -117,6 +118,9 @@ p { margin: 0 0 12px; }
 .architecture li { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px; min-height: 48px; padding-left: 23px; }
 .architecture li::before { content: ""; position: absolute; top: calc(50% - 4px); left: 0; width: 8px; height: 8px; border: 1.5px solid var(--accent); border-radius: 50%; background: var(--bg-soft); }
 .architecture li:not(:last-child)::after { content: ""; position: absolute; left: 3.5px; top: calc(50% + 6px); height: 36px; width: 1px; background: var(--accent); opacity: .4; }
+.architecture[data-draw] li::after { transform-origin: top; }
+.architecture[data-draw="pending"] li::after { transform: scaleY(0); }
+.architecture[data-draw="complete"] li::after { transform: scaleY(1); transition: transform .45s cubic-bezier(.22, .61, .36, 1); transition-delay: calc(var(--step, 0) * 140ms); }
 .architecture li:last-child::before { background: var(--accent); }
 .architecture b { font-weight: 550; font-size: .85rem; }
 .architecture li span { color: var(--muted); font-size: .72rem; text-align: right; }
@@ -165,14 +169,17 @@ p { margin: 0 0 12px; }
 .demo img { display: block; width: 100%; height: auto; border-radius: 6px; }
 .demo-stop { border: 0; padding: 0; background: transparent; color: var(--accent-text); text-decoration: underline; text-underline-offset: 3px; font-size: inherit; cursor: pointer; }
 
-/* 순서가 있는 개발 과정에만 번호를 쓴다. */
-.approach .section-head { display: block; }
-.approach .section-note { max-width: 65ch; margin-top: 18px; }
-.development-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 46px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
-.development-steps li { border-top: 1px solid var(--line); padding-top: 22px; }
-.development-step-no { display: block; margin-bottom: 25px; color: var(--accent-text); font-size: .85rem; }
-.development-steps h3 { margin-bottom: 14px; font-size: 1.05rem; }
-.development-steps p { margin: 0; font-size: .9rem; }
+/* 직접 확인한 경험과 실제 적용 프로젝트로 AI 활용 역량을 설명한다. */
+.ai-capabilities .section-head { display: block; }
+.ai-capabilities .section-note { max-width: 70ch; margin-top: 18px; }
+.capability-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 46px; margin: 0; padding: 0; list-style: none; }
+.capability-list li { border-top: 1px solid var(--line); padding-top: 22px; }
+.capability-list h3 { margin-bottom: 14px; font-size: 1.05rem; line-height: 1.5; }
+.capability-list p { margin: 0; font-size: .9rem; }
+.ai-applications { display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px 32px; margin-top: 36px; padding-top: 24px; border-top: 1px solid var(--line); }
+.ai-applications h3 { color: var(--muted); font-size: .82rem; font-weight: 500; letter-spacing: -.02em; }
+.ai-applications ul { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; padding: 0; list-style: none; }
+.ai-applications .text-link { font-size: .82rem; }
 .background-sections { display: grid; grid-template-columns: 1.4fr 1fr; gap: 100px; }
 .background-sections .section-head { margin-bottom: 36px; }
 .timeline { margin: 0; padding: 0; list-style: none; }
@@ -345,7 +352,7 @@ details summary { margin-bottom: 16px; color: var(--muted); cursor: pointer; }
   .group-head p { max-width: 55ch; }
   .featured { grid-template-columns: 1fr 1.1fr; gap: 30px; }
   .tools-section { margin-top: 88px; padding-block: 64px; }
-  .development-steps { gap: 25px; }
+  .capability-list { gap: 25px; }
   .background-sections { grid-template-columns: 1fr; gap: 60px; }
   .skills > div { grid-template-columns: 150px 1fr; }
   .timeline li { grid-template-columns: 150px 1fr; }
@@ -402,10 +409,7 @@ details summary { margin-bottom: 16px; color: var(--muted); cursor: pointer; }
   .featured h3 { font-size: 1.7rem; }
   .demo-preview { min-height: 265px; padding: 28px; }
   .demo-preview blockquote { font-size: 1.2rem; }
-  .development-steps { grid-template-columns: 1fr; gap: 30px; }
-  .development-steps li { display: grid; grid-template-columns: 24px 1fr; column-gap: 12px; padding-top: 22px; }
-  .development-step-no { grid-row: 1 / 3; margin: 0; }
-  .development-steps p { grid-column: 2; }
+  .capability-list { grid-template-columns: 1fr; gap: 30px; }
   .background-sections { gap: 48px; }
   .timeline li { grid-template-columns: 1fr; gap: 8px; margin-bottom: 30px; }
   .skills > div { grid-template-columns: 108px 1fr; gap: 16px; }
@@ -445,17 +449,19 @@ details summary { margin-bottom: 16px; color: var(--muted); cursor: pointer; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+  .architecture[data-draw] li::after { transform: none; }
 }
 @media print {
   :root, :root[data-theme] { --bg: #fff; --bg-soft: #f2f3f2; --surface: #fff; --text: #242928; --muted: #555; --line: #ccc; --accent: #356a61; --accent-text: #356a61; color-scheme: light; }
   .wrap { width: 100%; }
   .nav, .toc, .footer, .cta, .hero-actions, .back, .skip-link, .demo-preview .btn, .demo-stop { display: none !important; }
+  .architecture[data-draw] li::after { transform: none; transition: none; }
   body { font-size: 10pt; }
   .hero { padding-top: 0; }
   .hero h1 { font-size: 30pt; }
   .section, .detail .section { padding-top: 32px; }
   .tools-section { margin-top: 32px; padding-block: 32px; }
-  .work-project, .featured, .case, .flow, .timeline li, .development-steps li { break-inside: avoid; }
+  .work-project, .featured, .case, .flow, .timeline li, .capability-list li { break-inside: avoid; }
   .work-projects { gap: 32px; }
   .work-visual { min-height: 260px; }
   .contact { margin-top: 32px; padding-block: 32px; }
