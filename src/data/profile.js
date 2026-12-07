@@ -6,11 +6,11 @@ export const profile = {
   nameEn: "Woonho Lee",
   role: "Software Developer",
   // 첫 화면에서 직무와 담당 분야를 짧게 소개한다.
-  headline: ["웹에서 현장까지,", "이어지는 시스템을", "만듭니다."],
+  headline: ["서비스를 개발하고,", "데이터와 시스템을", "연결합니다."],
   current: { org: "태영운송그룹 전산실", since: "2025.03" },
   focus: ["웹 · 모바일 풀스택", "운영 · 인프라", "AI 에이전트 도구"],
   intro: [
-    "운송 업무에 필요한 ERP와 모바일 앱을 개발하고 데이터 수집 시스템을 운영합니다. MiPlatform 기반 ERP는 직접 개발·유지보수했으며, 최근 웹·모바일 개발과 개인 프로젝트는 주로 Claude Code를 활용합니다. 에이전트의 1차 검증 후 직접 2차 검증하며 결과물을 개선합니다.",
+    "웹·모바일 서비스와 API를 개발하고, 데이터 수집·연동과 서버 운영을 담당합니다. MiPlatform 기반 ERP는 직접 개발·유지보수했으며, 최근 웹·모바일 개발과 개인 프로젝트는 주로 Claude Code를 활용합니다. 기능과 UI를 직접 확인하며 요구사항에 맞게 결과물을 개선합니다.",
   ],
   email: "9woonho8@gmail.com",
   github: "https://github.com/98Woonho",
@@ -37,7 +37,7 @@ export const aiCapabilities = {
   ],
   projects: [
     { label: "ERP 웹 전환", to: "/work/erp" },
-    { label: "승무사원·관리직 모바일 앱", to: "/work/mobile-app" },
+    { label: "ERP 연동 모바일 앱", to: "/work/mobile-app" },
     { label: "korea-transit-mcp", to: "/projects/korea-transit-mcp" },
     { label: "db-scout-mcp", to: "/projects/db-scout-mcp" },
   ],
@@ -49,7 +49,7 @@ export const experience = [
     title: "소프트웨어 개발자",
     org: "태영운송그룹 전산실",
     rank: "계장", // 직급. 경력증명서 표기와 맞춘다
-    body: "사내 ERP의 교통사고·정비 기능을 개발하고 유지보수했습니다. 현재는 ERP 웹 전환과 승무사원·관리직용 모바일 앱 개발을 맡고 있습니다. 운행기록계 데이터 수집 시스템 운영과 서버·보안 환경 구축도 담당합니다.",
+    body: "ERP 기능 개발·유지보수와 웹 전환, 모바일 앱·백엔드 개발을 담당합니다. 장비·외부 시스템의 데이터 연동, 수집 파이프라인 운영, 서버·보안 환경 구축을 함께 맡고 있습니다.",
   },
   {
     period: "2024.05 - 2024.07",
@@ -112,13 +112,13 @@ export const workProjects = [
   {
     id: "erp",
     group: "app",
-    name: "사내 ERP 개발·웹 전환",
+    name: "ERP 개발·웹 전환",
     period: "2025.03 ~ 현재",
     status: "진행 중",
     kind: "웹 · 사내 프로젝트",
-    tagline: "MiPlatform ERP를 유지보수하고, 교통안전관리와 웹메일을 웹으로 전환합니다.",
-    summary: "MiPlatform·Servlet 기반 ERP의 교통사고·정비 기능을 개발·유지보수했습니다. 2026년 8월부터 팀의 ERP 웹 전환 프로젝트에서 교통안전관리와 웹메일을 담당하고 있습니다.",
-    role: "교통사고·정비 개발, 웹 교통안전·웹메일 담당",
+    tagline: "레거시 ERP를 유지보수하고, 업무 화면과 웹메일을 웹 기반으로 전환합니다.",
+    summary: "MiPlatform·Servlet 기반 ERP의 업무 기능을 개발·유지보수했습니다. 2026년 8월부터 팀의 ERP 웹 전환 프로젝트에서 조회·등록 화면과 웹메일을 담당하며, 인증·보안 개선을 함께 진행했습니다.",
+    role: "ERP 기능 개발·유지보수, 웹 업무 화면·웹메일 구현, 인증·보안 개선",
     development: "MiPlatform 작업은 직접 개발·유지보수했습니다. 웹 ERP 구현에는 주로 Claude Code를 활용하며, 기능과 UI를 직접 확인하고 요구사항에 맞게 수정·검증합니다.",
     tech: ["Java", "Spring Boot", "React", "TypeScript", "MyBatis", "Oracle", "MiPlatform", "Servlet"],
     flows: [
@@ -128,7 +128,7 @@ export const workProjects = [
           { label: "사용자 브라우저", sub: "React 19 SPA" },
           { label: "웹 서버 / 프록시", sub: "Nginx" },
           { label: "API 백엔드", sub: "Spring Boot · JWT" },
-          { label: "업무 도메인", sub: "교통안전 · 웹메일 · 권한" },
+          { label: "업무 기능", sub: "조회 · 웹메일 · 권한" },
           { label: "사내 Oracle DB", sub: "MyBatis · JPA" },
         ],
       },
@@ -223,12 +223,12 @@ export const workProjects = [
   {
     id: "mobile-app",
     group: "app",
-    name: "승무사원·관리직 모바일 앱",
+    name: "ERP 연동 모바일 앱·백엔드",
     period: "2026.04 ~ 현재",
     status: "진행 중",
     kind: "모바일 · 사내 프로젝트",
     tagline: "기존 ERP와 연동하는 Flutter 앱과 Spring Boot 서버를 개발합니다.",
-    summary: "승무사원과 관리직의 배차 확인, 전자결재, 급여명세, 사고 접수와 버스 위치 조회를 위한 앱입니다. 앱·서버 개발과 ERP 연동을 맡고 있으며, 앱 서버는 Accordion을 통해 배포합니다.",
+    summary: "전자결재·급여명세·업무 접수 등 기존 ERP 기능을 모바일로 제공하는 앱과 서버를 개발합니다. Flutter·Spring Boot 기반 구현, ERP API 연동, 서버 배포와 장애 대응을 담당합니다.",
     role: "앱·서버 개발, ERP 연동, 배포와 장애 대응",
     development: "앱과 서버 구현에 주로 Claude Code를 활용합니다. 에이전트의 검증 이후에도 기능과 UI를 직접 확인하고, 요청한 동작과 화면에 맞게 수정·검증합니다.",
     tech: ["Flutter", "Dart", "Riverpod", "Spring Boot", "Oracle", "FCM", "Accordion", "Nginx", "Rocky Linux"],
@@ -236,7 +236,7 @@ export const workProjects = [
       {
         title: "모바일 앱 연동 아키텍처",
         steps: [
-          { label: "모바일 앱", sub: "Flutter · 승무/관리직" },
+          { label: "모바일 앱", sub: "Flutter · 역할별 메뉴" },
           { label: "Accordion 내 Nginx", sub: "앱 서버로 요청 전달" },
           { label: "앱 백엔드", sub: "Spring Boot · FCM" },
           { label: "기존 ERP API", sub: "업무 규칙 중계" },
@@ -307,13 +307,13 @@ export const workProjects = [
   {
     id: "alcohol-device-integration",
     group: "ops",
-    name: "음주측정·안면인식 장비 DB 연동",
+    name: "장비 데이터 수집·DB 연동",
     period: "2026.07",
     status: "완료",
     kind: "장비 연동 · 데이터 수집",
-    tagline: "RS232와 MQTT로 장비 데이터를 수집하고, 음주측정 결과를 사원 정보와 연결합니다.",
+    tagline: "RS232와 MQTT 수신 프로그램으로 장비 데이터를 DB에 적재하고, 서로 다른 장비의 이력을 연결합니다.",
     summary: "음주측정기의 시리얼 데이터와 안면인식 단말기의 MQTT 메시지를 Python으로 수신해 Oracle DB에 저장했습니다. 안면인식 후 20초 이내의 음주측정 결과를 해당 사원과 연결하고, ERP에서 측정 결과와 출입내역을 조회하도록 연동했습니다.",
-    role: "장비 수신 프로그램 개발, DB 설계·사원 매칭·ERP 조회 연동",
+    role: "장비 수신 프로그램 개발, DB 설계·이력 매칭·ERP 조회 연동",
     tech: ["Python", "Oracle", "RS232", "MQTT", "Mosquitto"],
     flows: [
       {
@@ -368,12 +368,12 @@ export const workProjects = [
   {
     id: "dtg-pipeline",
     group: "ops",
-    name: "운행기록계(DTG) 데이터 파이프라인 운영",
+    name: "데이터 수집 파이프라인 운영",
     period: "2025.05 ~ 현재",
     status: "운영 중",
     kind: "운영 · 데이터 수집",
     tagline: "데이터 수집부터 DB 저장까지 단계별로 점검하고, 누락과 지연의 원인을 찾아 해결합니다.",
-    summary: "운행기록계 데이터를 차고지 수집 PC와 전산실 서버를 거쳐 Oracle DB에 저장하는 시스템을 운영합니다. 데이터 누락·지연의 원인을 구간별로 확인하고, 수집 주기와 보존 정책을 개선했습니다.",
+    summary: "여러 수집 PC와 서버를 거쳐 장비 데이터를 DB에 저장하는 시스템을 운영합니다. 운행기록계(DTG) 데이터의 누락·지연 원인을 구간별로 확인하고, 수집 주기와 보존 정책을 개선했습니다.",
     role: "데이터 수집 운영·장애 원인 분석 및 복구",
     tech: ["Oracle", "PL/SQL", "Oracle Scheduler", "Windows Server", "FTP"],
     flows: [
@@ -455,12 +455,12 @@ export const workProjects = [
   {
     id: "card-data-vpn",
     group: "ops",
-    name: "교통카드 데이터 수신·자동 적재 환경",
+    name: "외부 데이터 수신·자동 적재 환경",
     period: "2026.08 ~ 2026.11",
     status: "완료",
     kind: "인프라 · 네트워크",
-    tagline: "VPN으로 연결한 수집 서버에서 교통카드 수신 파일을 파싱해 DB에 자동 적재합니다.",
-    summary: "외부 교통카드 사업자와 연결하는 과정의 통신 문제에 대응해 VPN 장비의 STP와 수집 서버의 정적 라우팅을 조정했습니다. DMZ 수집 서버·방화벽 정책과 SFTP 수신 파일의 파싱·Oracle 자동 적재 환경을 구성했습니다.",
+    tagline: "VPN·SFTP로 수신한 파일을 파싱하고, 스케줄에 따라 DB에 자동 적재하는 환경을 구축했습니다.",
+    summary: "외부 사업자와의 통신 문제에 대응해 VPN 장비의 STP와 수집 서버의 정적 라우팅을 조정했습니다. DMZ 수집 서버·방화벽 정책을 구성하고, SFTP로 받은 교통카드 데이터 파일을 파싱해 Oracle에 자동 적재하도록 구현했습니다.",
     role: "VPN·라우팅·방화벽 구성, 파일 파싱·DB 적재 개발",
     tech: ["IPsec VPN", "SFTP", "Python", "Shell · cron", "Oracle", "Rocky Linux 9"],
     flows: [

@@ -5,8 +5,8 @@
   "name": "korea-transit-mcp",
   "kind": "MCP 서버 · Claude Skill",
   "period": "2026.11 ~",
-  "tagline": "AI 에이전트가 버스 공공데이터로 길을 안내하는 도구",
-  "summary": "국토교통부 TAGO의 정류소·도착·노선·위치 API를 MCP 도구로 구현했습니다. 길 안내 절차와 운행 상태 판단 기준은 Claude Skill에 정의했습니다. 버스 이용 방법을 물으면 실시간 데이터를 조회하고, 탑승 방향에 맞는 정류장을 구분해 안내합니다.",
+  "tagline": "공공 API를 연결한 길 안내·운행 분석 도구",
+  "summary": "공공 API 조회와 경로 계산을 MCP 도구로 구현하고, 안내 절차와 판단 기준을 Claude Skill에 정의했습니다. 국토교통부 TAGO 데이터로 버스 탑승 방향과 환승 경로를 안내하고, 차량 간격을 분석합니다.",
   "role": "MCP 서버·Skill 개발과 패키지 배포",
   "development": "구현과 1차 검증에는 주로 Claude Code를 활용하고, 결과물은 직접 2차 검증하며 개선합니다.",
   "tech": [

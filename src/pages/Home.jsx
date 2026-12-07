@@ -10,10 +10,10 @@ function SystemMap() {
   return (
     <figure className="system-map">
       <svg viewBox="0 0 440 340" role="img" aria-labelledby="system-title system-desc">
-        <title id="system-title">웹과 모바일, 현장을 잇는 시스템</title>
+        <title id="system-title">서비스와 데이터를 잇는 시스템</title>
         <desc id="system-desc">
-          웹 ERP와 모바일 앱은 백엔드를 통해, 현장 장비는 수집 프로그램을 통해
-          사내 데이터베이스에 연결됩니다.
+          웹 서비스와 모바일 앱은 백엔드를 통해, 외부 장비는 수집 프로그램을 통해
+          데이터베이스에 연결됩니다.
         </desc>
         <g className="map-paths" fill="none" strokeWidth="1.5">
           <path d="M38 68H158Q174 68 174 84V144Q174 160 190 160" />
@@ -28,16 +28,16 @@ function SystemMap() {
           <circle cx="190" cy="160" r="4" />
         </g>
         <g className="map-type">
-          <text x="38" y="43">웹 ERP</text>
+          <text x="38" y="43">웹 서비스</text>
           <text x="38" y="135">모바일 앱</text>
-          <text x="38" y="227">현장 장비</text>
+          <text x="38" y="227">외부 장비</text>
           <text x="214" y="138">백엔드</text>
           <text x="230" y="284" className="map-note">데이터 수집 · 적재</text>
         </g>
         <g className="map-database">
           <rect x="300" y="190" width="120" height="52" rx="4" />
           <text x="360" y="212" textAnchor="middle">데이터베이스</text>
-          <text x="360" y="229" textAnchor="middle" className="map-note">사내 업무 데이터</text>
+          <text x="360" y="229" textAnchor="middle" className="map-note">업무 데이터</text>
         </g>
       </svg>
       <figcaption>
@@ -62,12 +62,12 @@ function Hero() {
       <div className="hero-aside">
         <SystemMap />
         <p className="hero-description">
-          운송 업무를 위한 웹과 모바일 앱을 개발하고,<br className="desktop-break" />
-          현장의 데이터를 사내 시스템에 연결합니다.
+          웹·모바일 서비스와 API를 개발하고,<br className="desktop-break" />
+          데이터 연동부터 서버 운영까지 맡습니다.
         </p>
       </div>
       <div className="hero-foot">
-        <p>{profile.name}<span>{profile.current.org}</span></p>
+        <p>{profile.name}<span>{profile.focus[0]}</span></p>
         <p>{profile.current.since}부터 개발 · 운영</p>
       </div>
     </section>
@@ -199,7 +199,7 @@ export default function Home() {
     <main id="main-content" tabIndex={-1} className="home">
       <Hero />
       <section id="projects" className="wrap section projects">
-        <SectionTitle note="운송 업무를 이해하고, 실제로 쓰이는 시스템을 개발합니다.">
+        <SectionTitle note="업무 요구사항을 기능으로 구현하고, 기존 시스템을 개선합니다.">
           실무 프로젝트
         </SectionTitle>
         <div id="work-app" className="work-projects">
@@ -209,7 +209,7 @@ export default function Home() {
           <header className="group-head">
             <h3>운영 · 인프라</h3>
             <p className="muted">
-              장비와 외부 시스템의 데이터를 수집해<br className="desktop-break" /> 사내 DB에 연결합니다.
+              장비·외부 시스템의 데이터 수집부터<br className="desktop-break" /> DB 적재와 운영 환경 구축까지 담당합니다.
             </p>
           </header>
           <div className="ops-list">{ops.map((p) => <OpsProject key={p.id} p={p} />)}</div>
@@ -218,7 +218,7 @@ export default function Home() {
 
       <section id="ai-tools" className="tools-section section">
         <div className="wrap">
-          <SectionTitle note="버스 공공데이터 조회와 읽기 전용 DB 탐색을 위한 MCP 서버와 Skill입니다.">
+          <SectionTitle note="공공 API와 데이터베이스를 AI 에이전트가 활용할 수 있도록 만든 MCP 서버와 Skill입니다.">
             직접 만든 에이전트 도구
           </SectionTitle>
           {showcase.projects.map((p) => <FeaturedProject key={p.id} p={p} />)}
