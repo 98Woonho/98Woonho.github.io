@@ -15,7 +15,13 @@ export const profile = {
   email: "9woonho8@gmail.com",
   github: "https://github.com/98Woonho",
   // 이력서 PDF. public/ 에 파일을 넣고 경로를 적으면 첫 화면과 메뉴에 '이력서' 버튼이 생긴다 (예: "/resume.pdf")
-  resume: "",
+  resume: "/resume.pdf",
+  // 첫 화면 하단에 보여줄 대표 성과. 문구는 각 사례 내용에서 가져오고, to 는 사례 위치로 연결한다.
+  proof: [
+    { label: "ERP 보안", text: "공유 사용자 DB를 쓰는 두 ERP의 평문 비밀번호를 BCrypt 해시로 전환", to: "/work/erp#case-1" },
+    { label: "ERP 통신", text: "라이브러리 수정 없이 통신 형식을 바꿔 데이터량 36.3MB → 7.9MB", to: "/work/erp#case-2" },
+    { label: "MCP 서버", text: "npm 배포·MCP Registry 등록까지 마친 에이전트 도구 2종", to: "/#ai-tools" },
+  ],
 };
 
 export const aiCapabilities = {
@@ -305,67 +311,6 @@ export const workProjects = [
     validation: "현재 개발·내부 테스트 중이며, 테스트 인원은 1명입니다.",
   },
   {
-    id: "alcohol-device-integration",
-    group: "ops",
-    name: "장비 데이터 수집·DB 연동",
-    period: "2026.07",
-    status: "완료",
-    kind: "장비 연동 · 데이터 수집",
-    tagline: "RS232와 MQTT 수신 프로그램으로 장비 데이터를 DB에 적재하고, 서로 다른 장비의 이력을 연결합니다.",
-    summary: "음주측정기의 시리얼 데이터와 안면인식 단말기의 MQTT 메시지를 Python으로 수신해 Oracle DB에 저장했습니다. 안면인식 후 20초 이내의 음주측정 결과를 해당 사원과 연결하고, ERP에서 측정 결과와 출입내역을 조회하도록 연동했습니다.",
-    role: "장비 수신 프로그램 개발, DB 설계·이력 매칭·ERP 조회 연동",
-    tech: ["Python", "Oracle", "RS232", "MQTT", "Mosquitto"],
-    flows: [
-      {
-        title: "음주측정 데이터 수집·사원 매칭",
-        steps: [
-          { label: "음주측정기", sub: "RS232 시리얼" },
-          { label: "Python 수신 프로그램", sub: "pyserial" },
-          { label: "안면인식 이력 조회", sub: "20초 이내 사원 매칭" },
-          { label: "Oracle DB", sub: "음주측정 결과 · 이력 ID 저장" },
-          { label: "ERP 모니터링", sub: "측정 결과 · 사원 정보 조회" },
-        ],
-        note: "사원 매칭에 사용하는 안면인식 이력은 아래 MQTT 수신 경로로 별도 적재합니다.",
-      },
-      {
-        title: "안면인식 데이터 수신·적재",
-        steps: [
-          { label: "안면인식 단말기", sub: "사내 네트워크 · MQTT" },
-          { label: "Mosquitto 브로커", sub: "장비 메시지 중계" },
-          { label: "Python 수신 프로그램", sub: "paho-mqtt · oracledb" },
-          { label: "Oracle DB", sub: "사원 · 측정 시각 · 체온 저장" },
-          { label: "ERP 출입내역", sub: "이력 · 상세 정보 조회" },
-        ],
-      },
-    ],
-    cases: [
-      {
-        tag: "장비 연동",
-        title: "서로 다른 통신 방식의 장비 데이터를 Oracle에 적재",
-        summary: "RS232와 MQTT 수신 프로그램을 각각 구현하고, 장비별 데이터를 사내 DB에 저장하도록 구성했습니다.",
-        at: { flow: 1, step: 2 },
-        rows: [
-          { label: "시리얼 수신", text: "음주측정기는 RS232 시리얼로 연결하고, pyserial을 사용해 알코올 농도·최대값·장비 기준치·알람 여부를 수신했습니다." },
-          { label: "MQTT 수신", text: "안면인식 단말기의 메시지를 Mosquitto 브로커로 중계하고, paho-mqtt 기반 Python 프로그램으로 수신했습니다." },
-          { label: "DB 설계·적재", text: "음주측정과 안면인식 이력을 별도 테이블로 설계하고 oracledb로 적재했습니다. 안면인식 이력에는 사원 정보, 장비 측정 시각, 체온과 DB 적재 일시 등을 저장했습니다." },
-        ],
-      },
-      {
-        tag: "데이터 연결",
-        title: "20초 이내 안면인식 이력으로 음주측정자 연결",
-        summary: "안면인식과 음주측정 이력을 연결해 ERP에서 사원별 측정 결과와 상세 정보를 확인할 수 있도록 했습니다.",
-        at: { flow: 0, step: 2 },
-        rows: [
-          { label: "매칭 조건", text: "음주측정 데이터를 처리할 때 DB의 안면인식 이력을 조회하고, 안면인식 후 20초 이내에 측정한 결과를 해당 사원과 매칭했습니다." },
-          { label: "이력 연결", text: "음주측정 이력에 매칭된 안면인식 이력 ID와 사원 정보를 함께 저장해 두 장비의 기록을 연결했습니다." },
-          { label: "업무 조회", text: "ERP에서 음주측정 결과·알람 여부·체온과 출입내역을 조회하고, 선택한 이력의 상세 정보를 확인하도록 구현했습니다." },
-        ],
-      },
-    ],
-    images: [],
-    validation: "검증 환경: Windows 11 노트북에서 장비를 연결하고, 안면인식 후 20초 이내 음주측정과 DB 적재를 확인했습니다.",
-  },
-  {
     id: "dtg-pipeline",
     group: "ops",
     name: "데이터 수집 파이프라인 운영",
@@ -394,7 +339,7 @@ export const workProjects = [
       {
         tag: "개선",
         title: "GPS 수집 주기 단축과 오래된 데이터 자동 삭제",
-        summary: "GPS 수집 간격을 3분에서 1분으로 줄이고, 늘어나는 데이터에 대비해 보존·정리 정책을 함께 적용했습니다.",
+        summary: "GPS 수집 간격을 3분에서 1분으로 줄이고, 늘어나는 데이터는 3개월이 지나면 매일 나눠 삭제하도록 했습니다.",
         compare: {
           kind: "interval",
           label: "설정 주기 기준 1시간당 위치 기록 수",
@@ -409,8 +354,10 @@ export const workProjects = [
         },
         at: { flow: 0, step: 4 },
         rows: [
-          { label: "변경", text: "GPS 수집 주기를 3분에서 1분으로 줄이고, 늘어나는 데이터에 대비해 3개월 보존·매일 자정 자동 정리 정책을 함께 적용했습니다." },
-          { label: "확인", text: "수정 전후 운행 경로를 비교하고, 오래된 GPS 데이터를 삭제하는 프로시저를 DB 스케줄러에 등록했습니다." },
+          { label: "변경", text: "운행기록계의 GPS 수집 주기를 3분에서 1분으로 줄이고, 수정 전후 운행 경로를 비교했습니다." },
+          { label: "보존 기준", text: "업무 요청에 따라 보존 기간을 3개월로 정하고, 운행일자가 3개월 이전인 GPS 데이터를 삭제하는 프로시저를 만들었습니다." },
+          { label: "삭제 방식", text: "한 번에 대량으로 삭제하면 트랜잭션이 커지고 잠금이 길어질 수 있어, 1만 건씩 삭제하고 커밋하는 과정을 반복하도록 구현했습니다. 삭제된 건수가 1만 건보다 적으면 종료합니다." },
+          { label: "실행·확인", text: "프로시저가 매일 자정에 실행되도록 Oracle 스케줄러에 등록하고, 스케줄러 실행 이력으로 정상 실행 여부를 확인합니다." },
         ],
       },
       {
@@ -503,20 +450,71 @@ export const workProjects = [
     ],
     images: [],
   },
+  {
+    id: "alcohol-device-integration",
+    group: "ops",
+    name: "장비 데이터 수집·DB 연동",
+    period: "2026.07",
+    status: "완료",
+    kind: "장비 연동 · 데이터 수집",
+    tagline: "RS232와 MQTT 수신 프로그램으로 장비 데이터를 DB에 적재하고, 서로 다른 장비의 이력을 연결합니다.",
+    summary: "음주측정기의 시리얼 데이터와 안면인식 단말기의 MQTT 메시지를 Python으로 수신해 Oracle DB에 저장했습니다. 안면인식 후 20초 이내의 음주측정 결과를 해당 사원과 연결하고, ERP에서 측정 결과와 출입내역을 조회하도록 연동했습니다.",
+    role: "장비 수신 프로그램 개발, DB 설계·이력 매칭·ERP 조회 연동",
+    tech: ["Python", "Oracle", "RS232", "MQTT", "Mosquitto"],
+    flows: [
+      {
+        title: "음주측정 데이터 수집·사원 매칭",
+        steps: [
+          { label: "음주측정기", sub: "RS232 시리얼" },
+          { label: "Python 수신 프로그램", sub: "pyserial" },
+          { label: "안면인식 이력 조회", sub: "20초 이내 사원 매칭" },
+          { label: "Oracle DB", sub: "음주측정 결과 · 이력 ID 저장" },
+          { label: "ERP 모니터링", sub: "측정 결과 · 사원 정보 조회" },
+        ],
+        note: "사원 매칭에 사용하는 안면인식 이력은 아래 MQTT 수신 경로로 별도 적재합니다.",
+      },
+      {
+        title: "안면인식 데이터 수신·적재",
+        steps: [
+          { label: "안면인식 단말기", sub: "사내 네트워크 · MQTT" },
+          { label: "Mosquitto 브로커", sub: "장비 메시지 중계" },
+          { label: "Python 수신 프로그램", sub: "paho-mqtt · oracledb" },
+          { label: "Oracle DB", sub: "사원 · 측정 시각 · 체온 저장" },
+          { label: "ERP 출입내역", sub: "이력 · 상세 정보 조회" },
+        ],
+      },
+    ],
+    cases: [
+      {
+        tag: "장비 연동",
+        title: "서로 다른 통신 방식의 장비 데이터를 Oracle에 적재",
+        summary: "RS232와 MQTT 수신 프로그램을 각각 구현하고, 장비별 데이터를 사내 DB에 저장하도록 구성했습니다.",
+        at: { flow: 1, step: 2 },
+        rows: [
+          { label: "시리얼 수신", text: "음주측정기는 RS232 시리얼로 연결하고, pyserial을 사용해 알코올 농도·최대값·장비 기준치·알람 여부를 수신했습니다." },
+          { label: "MQTT 수신", text: "안면인식 단말기의 메시지를 Mosquitto 브로커로 중계하고, paho-mqtt 기반 Python 프로그램으로 수신했습니다." },
+          { label: "DB 설계·적재", text: "음주측정과 안면인식 이력을 별도 테이블로 설계하고 oracledb로 적재했습니다. 안면인식 이력에는 사원 정보, 장비 측정 시각, 체온과 DB 적재 일시 등을 저장했습니다." },
+        ],
+      },
+      {
+        tag: "데이터 연결",
+        title: "20초 이내 안면인식 이력으로 음주측정자 연결",
+        summary: "안면인식과 음주측정 이력을 연결해 ERP에서 사원별 측정 결과와 상세 정보를 확인할 수 있도록 했습니다.",
+        at: { flow: 0, step: 2 },
+        rows: [
+          { label: "매칭 조건", text: "음주측정 데이터를 처리할 때 DB의 안면인식 이력을 조회하고, 안면인식 후 20초 이내에 측정한 결과를 해당 사원과 매칭했습니다." },
+          { label: "이력 연결", text: "음주측정 이력에 매칭된 안면인식 이력 ID와 사원 정보를 함께 저장해 두 장비의 기록을 연결했습니다." },
+          { label: "업무 조회", text: "ERP에서 음주측정 결과·알람 여부·체온과 출입내역을 조회하고, 선택한 이력의 상세 정보를 확인하도록 구현했습니다." },
+        ],
+      },
+    ],
+    images: [],
+    validation: "검증 환경: Windows 11 노트북에서 장비를 연결하고, 안면인식 후 20초 이내 음주측정과 DB 적재를 확인했습니다.",
+  },
 ];
 
 // 이전 웹 프로젝트 (교육 과정·개인)
 export const webProjects = [
-  {
-    name: "LOLStats",
-    period: "2025.01 ~",
-    description: "라이엇 API를 이용한 League of Legends 전적·정보 검색 사이트입니다.",
-    tech: ["Spring Boot", "MySQL", "JavaScript", "Axios"],
-    links: [
-      { label: "GitHub", url: "https://github.com/98Woonho/LOLStats" },
-      { label: "사이트", url: "http://lolstats.o-r.kr/" },
-    ],
-  },
   {
     name: "WH-Cinema",
     period: "2024.06 - 2024.07",

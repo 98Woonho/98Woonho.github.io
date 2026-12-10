@@ -20,6 +20,8 @@ export default function Demo({ demo, compact = false }) {
         <div className="demo-preview">
           <span>{demo.title}</span>
           <blockquote>“{demo.prompt}”</blockquote>
+          {/* 상세 페이지는 figcaption 에 요약이 있으므로 홈(compact)에서만 보여준다 */}
+          {compact && demo.summary && <p className="demo-summary">{demo.summary}</p>}
           <button type="button" className="btn" onClick={() => setPlaying(true)} aria-label={`${demo.title} 실행 기록 재생`}>
             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 1.5 10 6 3 10.5Z" fill="currentColor" /></svg>
             실행 기록 재생

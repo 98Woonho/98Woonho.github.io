@@ -66,10 +66,16 @@ function Hero() {
           데이터 연동부터 서버 운영까지 맡습니다.
         </p>
       </div>
-      <div className="hero-foot">
-        <p>{profile.name}<span>{profile.focus[0]}</span></p>
-        <p>{profile.current.since}부터 개발 · 운영</p>
-      </div>
+      <ul className="hero-proof" aria-label="대표 성과">
+        {profile.proof.map((item) => (
+          <li key={item.to}>
+            <Link to={item.to} viewTransition>
+              <span>{item.label}</span>
+              {item.text}
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -109,6 +115,23 @@ function Architecture({ flow }) {
   );
 }
 
+/** 홈 카드에서 대표 사례로 바로 이동한다. 앵커 규칙은 CaseCard 와 같다. */
+function CaseLinks({ p, count = 2 }) {
+  if (!p.cases?.length) return null;
+  return (
+    <ul className="case-links" aria-label="주요 사례">
+      {p.cases.slice(0, count).map((c, i) => (
+        <li key={c.title}>
+          <Link to={`/work/${p.id}#${c.anchor || `case-${i + 1}`}`} viewTransition>
+            <span>{c.tag}</span>
+            {c.title}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function WorkProject({ p }) {
   return (
     <article className="work-project">
@@ -122,6 +145,7 @@ function WorkProject({ p }) {
         </h3>
         <p className="work-summary">{p.summary}</p>
         <p className="work-role">{p.role}</p>
+        <CaseLinks p={p} />
         <TechList items={p.tech} />
         <Link className="text-link project-link" to={`/work/${p.id}`} viewTransition>
           담당 업무와 해결 사례
@@ -141,8 +165,9 @@ function OpsProject({ p }) {
       </div>
       <div className="ops-body">
         <p className="muted">{p.tagline}</p>
+        <CaseLinks p={p} />
         <TechList items={p.tech} />
-        <Link className="text-link" to={`/work/${p.id}`} viewTransition>구축·운영 사례</Link>
+        <Link className="text-link" to={`/work/${p.id}`} viewTransition>구축·운영 사례 전체</Link>
       </div>
     </article>
   );
@@ -163,7 +188,7 @@ function FeaturedProject({ p }) {
         <TechList items={p.tech} />
         <div className="cta">
           <Link className="text-link" to={`/projects/${p.id}`} viewTransition>도구 소개와 설치 방법</Link>
-          {p.links.slice(0, 1).map((l) => (
+          {p.links.map((l) => (
             <a key={l.url} className="text-link secondary-link" href={l.url}>{l.label}</a>
           ))}
         </div>
