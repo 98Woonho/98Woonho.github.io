@@ -1,7 +1,6 @@
 import { useState } from "react";
 
-const systemTheme = () => (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-const currentTheme = () => document.documentElement.dataset.theme || systemTheme();
+const currentTheme = () => document.documentElement.dataset.theme || "light";
 
 /** 라이트/다크 전환. 고른 값은 localStorage 에 남기고, index.html 의 스크립트가 다음 방문 때 먼저 적용한다. */
 export default function ThemeToggle() {

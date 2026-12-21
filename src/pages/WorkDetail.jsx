@@ -4,7 +4,7 @@ import CaseCard from "../components/CaseCard.jsx";
 import DetailToc from "../components/DetailToc.jsx";
 import Flow from "../components/Flow.jsx";
 import Screenshot from "../components/Screenshot.jsx";
-import { isLive, workProjects } from "../data/profile.js";
+import { isLive, workProjectRedirects, workProjects } from "../data/profile.js";
 import { marksByFlow } from "../lib/flow.js";
 
 export default function WorkDetail() {
@@ -21,13 +21,17 @@ export default function WorkDetail() {
     };
   }, [p]);
 
-  if (!p) return <Navigate to="/#projects" replace />;
+  if (!p) {
+    const redirect = workProjectRedirects[id];
+    if (redirect) return <Navigate to={{ pathname: `/work/${redirect.id}`, hash: redirect.hashes?.[hash] || hash || redirect.hash || "" }} replace />;
+    return <Navigate to="/#projects" replace />;
+  }
   // 사례가 1건이면 번호(①)와 흐름도 배지는 의미가 없어 생략한다
   const single = p.cases?.length === 1;
   const marks = single ? [] : marksByFlow(p);
   const hovered = hoverCase != null ? p.cases[hoverCase - 1]?.at : null;
-  // 대표 성과·흐름도 배지에서 #case-n 으로 들어오면 그 사례를 잠깐 강조한다
-  const targetCase = Number(/^#case-(\d+)$/.exec(hash)?.[1]) || null;
+  // 사례 링크나 흐름도 배지에서 #case-n 으로 들어오면 그 사례를 잠깐 강조한다
+  const targetCase = (p.cases?.findIndex((c, i) => `#${c.anchor || `case-${i + 1}`}` === hash) ?? -1) + 1 || null;
   const images = (p.images || []).filter((img) => img.src);
 
   const toc = [
@@ -40,7 +44,7 @@ export default function WorkDetail() {
   ].filter(Boolean);
 
   return (
-    <main className="detail">
+    <main id="main-content" tabIndex={-1} className="detail">
       <DetailToc key={p.id} items={toc} />
 
       <section id="overview" className="wrap detail-hero">
@@ -53,17 +57,19 @@ export default function WorkDetail() {
         <h1 style={{ viewTransitionName: `work-${p.id}` }}>{p.name}</h1>
         <p className="tagline">{p.tagline}</p>
         <p className="lead">{p.summary}</p>
-        <p className="muted role">
-          <b>역할</b> · {p.role}
-        </p>
-        <ul className="metrics">
-          {p.metrics.map((m, i) => (
-            <li key={m.label} data-reveal style={{ "--d": `${i * 60}ms` }}>
-              <b>{m.value}</b>
-              <span>{m.label}</span>
-            </li>
-          ))}
-        </ul>
+        <dl className="project-facts">
+          <div>
+            <dt>담당 업무</dt>
+            <dd>{p.role}</dd>
+          </div>
+          {p.development && (
+            <div>
+              <dt>개발·검증</dt>
+              <dd>{p.development} <Link to="/#approach">AI 활용 역량 보기</Link></dd>
+            </div>
+          )}
+        </dl>
+        {p.validation && <p className="muted section-note">{p.validation}</p>}
       </section>
 
       {p.flows?.length > 0 && (
@@ -90,8 +96,8 @@ export default function WorkDetail() {
         <section id="highlights" className="wrap section">
           <h2>주요 작업</h2>
           <div className="grid-2">
-            {p.highlights.map((h, i) => (
-              <article key={h.title} className="card" data-reveal style={{ "--d": `${(i % 2) * 70}ms` }}>
+            {p.highlights.map((h) => (
+              <article key={h.title} id={h.anchor} className="card">
                 <h3>{h.title}</h3>
                 <p className="muted">{h.body}</p>
               </article>
@@ -119,8 +125,6 @@ export default function WorkDetail() {
             <li key={t}>{t}</li>
           ))}
         </ul>
-        {p.process && <p className="muted section-note note-private">{p.process}</p>}
-        <p className="muted section-note note-private">사내에서 운영하는 시스템이라 소스코드와 서비스 주소, 세부 설정값은 공개하지 않습니다.</p>
       </section>
     </main>
   );

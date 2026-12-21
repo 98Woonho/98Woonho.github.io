@@ -42,7 +42,7 @@ function formatArgs(args) {
 /** 시각 t초에 나타나는 요소 */
 function appear(t, inner) {
   return [
-    '  <g opacity="0">',
+    '  <g class="replay-step" opacity="0">',
     '    <set attributeName="opacity" to="0" begin="loop.begin" fill="freeze" />',
     `    <set attributeName="opacity" to="1" begin="loop.begin+${t.toFixed(1)}s" fill="freeze" />`,
     `    ${inner}`,
@@ -76,7 +76,7 @@ export function renderReplaySvg(s) {
 
   y += 30;
   t += T.answerGap;
-  out.push(appear(t, `<line x1="${PAD}" y1="${y}" x2="${W - PAD}" y2="${y}" stroke="#343844" />`));
+  out.push(appear(t, `<line x1="${PAD}" y1="${y}" x2="${W - PAD}" y2="${y}" stroke="#46534c" />`));
   y += 6;
   for (const line of s.answer) {
     y += 30;
@@ -93,27 +93,25 @@ export function renderReplaySvg(s) {
     .ui { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
     .mono { font-family: "JetBrains Mono", "D2Coding", Consolas, "Noto Sans Mono CJK KR", monospace; }
     .t { fill: #e6e6e6; font-size: 15px; }
-    .prompt { fill: #f0a875; font-size: 16px; font-weight: 600; }
-    .tool { fill: #8ab4f8; font-size: 14px; }
-    .args { fill: #c3c7cf; font-size: 14px; }
-    .res { fill: #8f96a3; font-size: 13.5px; }
-    .ok { fill: #9ece6a; }
-    .dot { fill: #9ece6a; }
-    .hl { fill: #ffd479; font-weight: 600; }
-    .title { fill: #c3c7cf; font-size: 13px; }
+    .prompt { fill: #e3e9e6; font-size: 16px; font-weight: 600; }
+    .tool { fill: #a3c6b9; font-size: 14px; }
+    .args { fill: #c4cfc8; font-size: 14px; }
+    .res { fill: #b0bcb5; font-size: 13.5px; }
+    .ok { fill: #a3c6b9; }
+    .dot { fill: #a3c6b9; }
+    .hl { fill: #a3c6b9; font-weight: 600; }
+    .title { fill: #c4cfc8; font-size: 13px; }
+    @media (prefers-reduced-motion: reduce) { .replay-step { opacity: 1 !important; } }
   </style>
   <rect width="0" height="0">
     <animate id="loop" attributeName="x" from="0" to="0" dur="${dur}s" begin="0s;loop.end" />
   </rect>
-  <rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="#1b1d23" />
-  <rect x="0" y="0" width="${W}" height="36" rx="12" fill="#262932" />
-  <rect x="0" y="24" width="${W}" height="12" fill="#262932" />
-  <circle cx="20" cy="18" r="6" fill="#ff5f57" />
-  <circle cx="40" cy="18" r="6" fill="#febc2e" />
-  <circle cx="60" cy="18" r="6" fill="#28c840" />
+  <rect x="0" y="0" width="${W}" height="${H}" rx="6" fill="#242928" />
+  <rect x="0" y="0" width="${W}" height="36" rx="6" fill="#303a35" />
+  <rect x="0" y="24" width="${W}" height="12" fill="#303a35" />
   <text x="${W / 2}" y="23" text-anchor="middle" class="ui title">${esc(s.window ?? "Claude Code · korea-transit 플러그인")}</text>
 ${out.join("\n")}
-  <text x="${W - PAD}" y="${H - 20}" text-anchor="end" class="ui" fill="#5c6370" font-size="12">${esc(s.caption)}</text>
+  <text x="${W - PAD}" y="${H - 20}" text-anchor="end" class="ui" fill="#b0bcb5" font-size="12">${esc(s.caption)}</text>
 </svg>
 `;
 }

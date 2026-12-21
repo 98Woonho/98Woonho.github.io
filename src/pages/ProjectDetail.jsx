@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import CopyButton from "../components/CopyButton.jsx";
+import CaseCard from "../components/CaseCard.jsx";
 import Demo from "../components/Demo.jsx";
 import showcase from "../generated/showcase.json";
 
@@ -28,7 +29,7 @@ export default function ProjectDetail() {
   const { install, quality } = p;
 
   return (
-    <main className="detail">
+    <main id="main-content" tabIndex={-1} className="detail">
       <section className="wrap detail-hero">
         <Link to="/#projects" className="back">
           ← 프로젝트 목록
@@ -39,6 +40,16 @@ export default function ProjectDetail() {
         <h1 style={{ viewTransitionName: `project-${p.id}` }}>{p.name}</h1>
         <p className="tagline">{p.tagline}</p>
         <p className="lead">{p.summary}</p>
+        <dl className="project-facts">
+          <div>
+            <dt>담당 업무</dt>
+            <dd>{p.role}</dd>
+          </div>
+          <div>
+            <dt>개발·검증</dt>
+            <dd>{p.development} <Link to="/#approach">AI 활용 역량 보기</Link></dd>
+          </div>
+        </dl>
         <div className="cta">
           {p.links.map((l, i) => (
             <a key={l.url} className={`btn ${i === 0 ? "primary" : ""}`} href={l.url}>
@@ -46,21 +57,21 @@ export default function ProjectDetail() {
             </a>
           ))}
         </div>
-        <ul className="metrics">
+        {p.highlights.length > 0 && <ul className="metrics">
           {p.highlights.map((h) => (
             <li key={h.label}>
               <b>{h.value}</b>
               <span>{h.label}</span>
             </li>
           ))}
-        </ul>
+        </ul>}
       </section>
 
       <section className="wrap section">
         <h2>설계 원칙</h2>
-        <div className="grid-3">
-          {p.principles.map((x, i) => (
-            <article key={x.title} className="card" data-reveal style={{ "--d": `${i * 70}ms` }}>
+        <div className={p.principles.length === 2 ? "grid-2" : "grid-3"}>
+          {p.principles.map((x) => (
+            <article key={x.title} className="card">
               <h3>{x.title}</h3>
               <p className="muted">{x.body}</p>
             </article>
@@ -72,7 +83,7 @@ export default function ProjectDetail() {
         <section className="wrap section">
           <h2>데모</h2>
           <p className="muted section-note">
-            실제 실행 기록을 재생하는 화면입니다. 이 사이트에서는 LLM을 실행하지 않습니다. 직접 질문해 보려면 <a href="#try">내 Claude에 설치</a>하세요.
+            실제 실행 기록을 재생한 데모입니다. 직접 질문을 입력하려면 <a href="#try">Claude에 설치</a>해 주세요.
           </p>
           {p.demos.map((d) => (
             <Demo key={d.id} demo={d} />
@@ -84,7 +95,7 @@ export default function ProjectDetail() {
         <h2>Skill</h2>
         <div className="grid-2">
           {p.skills.map((s) => (
-            <article key={s.name} className="card" data-reveal>
+            <article key={s.name} className="card">
               <h3>
                 <code>{s.name}</code>
               </h3>
@@ -96,7 +107,7 @@ export default function ProjectDetail() {
 
       <section className="wrap section">
         <h2>MCP 도구 {p.toolCount}개</h2>
-        <p className="muted section-note">npm에 배포된 서버를 빌드할 때 실행해 받은 실제 목록입니다.</p>
+        <p className="muted section-note">npm에 배포된 MCP 서버에서 제공하는 도구 목록입니다.</p>
         <div className="table-wrap">
           <table className="tools">
             <thead>
@@ -127,16 +138,48 @@ export default function ProjectDetail() {
       {quality && (
         <section className="wrap section">
           <h2>품질 검증</h2>
-          <div className="grid-3">
+          {quality.conditions && <p className="muted section-note">{quality.conditions}</p>}
+          {quality.metrics.length > 0 && <div className="grid-3">
             {quality.metrics.map((m) => (
-              <article key={m.value} className="card metric" data-reveal>
+              <article key={m.value} className="card metric">
                 <b>{m.value}</b>
                 <p className="muted">{m.body}</p>
               </article>
             ))}
-          </div>
+          </div>}
+          {quality.comparison && (
+            <div style={{ marginTop: 24 }}>
+              <div className="table-wrap">
+                <table className="evaluation-table" aria-describedby="evaluation-note">
+                  <caption>{quality.comparison.title}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">지표</th>
+                      <th scope="col">Skill 있음</th>
+                      <th scope="col">Skill 없음</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {quality.comparison.rows.map((row) => (
+                      <tr key={row.label}>
+                        <th scope="row">{row.label}</th>
+                        <td>{row.withSkills}</td>
+                        <td>{row.withoutSkills}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p id="evaluation-note" className="muted section-note">{quality.comparison.note}</p>
+            </div>
+          )}
+          {quality.caseStudy && (
+            <div className="cases" style={{ marginTop: 24 }}>
+              <CaseCard c={quality.caseStudy} n={1} showNo={false} />
+            </div>
+          )}
           <p className="muted section-note">
-            {quality.note} <a href={quality.link}>README에서 보기 ↗</a>
+            {quality.note} <a href={quality.link}>{quality.linkLabel || "README에서 보기"}</a>
           </p>
         </section>
       )}

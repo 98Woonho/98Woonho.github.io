@@ -1,5 +1,5 @@
 /**
- * 사례의 전후 비교 (compare). 화면에 들어오면 막대가 늘어나고 점이 찍힌다 (data-revealed 기준, CSS).
+ * 사례의 전후 비교 (compare). 막대 길이와 점 간격으로 실제 변화량을 보여준다.
  * kind: "bar"      → 값의 크기를 막대로 (before 가 100%)
  *       "interval" → 1시간(60분) 축에 value 분 간격으로 점
  *       "text"     → 저장되는 값의 모양을 글자로
@@ -35,7 +35,7 @@ export default function BeforeAfter({ compare }) {
   const { kind, label, before, after, unit } = compare;
   const max = Math.max(before.value || 0, after.value || 0);
   return (
-    <figure className={`ba ba-${kind}`} data-reveal>
+    <figure className={`ba ba-${kind}`}>
       <figcaption>{label}</figcaption>
       {[
         ["전", "before", before],

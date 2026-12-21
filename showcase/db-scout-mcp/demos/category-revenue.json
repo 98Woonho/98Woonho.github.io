@@ -2,7 +2,7 @@
   "id": "category-revenue",
   "title": "조인 경로를 확인하고 SQL로 집계",
   "skill": "data-question",
-  "summary": "여러 테이블을 거쳐야 하는 질문에서 조인 조건을 추측하지 않고 도구로 확인한 뒤, SQL 안에서 집계하고 기준과 SQL을 함께 보여 줍니다.",
+  "summary": "여러 테이블을 조회해야 할 때 도구로 조인 조건을 확인한 뒤 SQL로 집계합니다. 답변에는 집계 기준과 실행한 SQL을 함께 보여 줍니다.",
   "window": "Claude Code · db-scout 플러그인",
   "prompt": "카테고리별 매출 상위 5개 알려 줘.",
   "steps": [
