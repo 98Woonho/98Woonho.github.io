@@ -322,8 +322,8 @@ export default function Home() {
       </section>
 
       <section id="contact" className="wrap section contact" data-reveal>
-        <h2>함께 이야기해요</h2>
-        <p className="muted">프로젝트나 협업 제안, 궁금한 점이 있다면 편하게 연락 주세요.</p>
+        <h2>연락처</h2>
+        <p className="muted">채용이나 프로젝트 관련 문의는 메일로 보내 주세요.</p>
         <div className="cta">
           <a className="btn primary" href={`mailto:${profile.email}`}>
             {profile.email}
