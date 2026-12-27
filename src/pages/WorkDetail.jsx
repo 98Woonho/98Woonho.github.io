@@ -50,12 +50,6 @@ export default function WorkDetail() {
             <dt>담당 업무</dt>
             <dd>{p.role}</dd>
           </div>
-          {p.development && (
-            <div>
-              <dt>개발·검증</dt>
-              <dd>{p.development}</dd>
-            </div>
-          )}
         </dl>
         {p.validation && <p className="muted section-note">{p.validation}</p>}
       </section>

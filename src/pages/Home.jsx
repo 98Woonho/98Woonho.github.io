@@ -9,17 +9,15 @@ function Hero() {
       <div className="hero-heading">
         <p className="hero-role">{profile.role}</p>
         <h1 id="intro-title">{profile.headline.map((line) => <span key={line}>{line}</span>)}</h1>
-        <div className="hero-actions">
-          <Link className="btn primary" to="/#projects">프로젝트 살펴보기</Link>
-          <a className="text-link" href={profile.github}>GitHub</a>
-        </div>
-      </div>
-      <div className="hero-aside">
         <p className="hero-description">
           웹·모바일 서비스와 API를 개발하고,{" "}<br className="desktop-break" />
           데이터 연동부터 서버 운영까지 맡습니다.{" "}<br className="desktop-break" />
           Claude Code를 활용하되 결과는 직접 검증합니다.
         </p>
+        <div className="hero-actions">
+          <Link className="btn primary" to="/#projects">프로젝트 살펴보기</Link>
+          <a className="text-link" href={profile.github}>GitHub</a>
+        </div>
       </div>
       <ul className="hero-proof" aria-label="대표 성과">
         {profile.proof.map((item) => (

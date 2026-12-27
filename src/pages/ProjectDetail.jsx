@@ -45,10 +45,6 @@ export default function ProjectDetail() {
             <dt>담당 업무</dt>
             <dd>{p.role}</dd>
           </div>
-          <div>
-            <dt>개발·검증</dt>
-            <dd>{p.development}</dd>
-          </div>
         </dl>
         <div className="cta">
           {p.links.map((l, i) => (
@@ -83,27 +79,13 @@ export default function ProjectDetail() {
         <section className="wrap section">
           <h2>데모</h2>
           <p className="muted section-note">
-            실제 실행 기록을 재생한 데모입니다. 직접 질문을 입력하려면 <a href="#try">Claude에 설치</a>해 주세요.
+            실제 실행 기록을 재생한 데모입니다. 직접 질문을 입력하려면 <Link to="#try">Claude에 설치</Link>해 주세요.
           </p>
           {p.demos.map((d) => (
             <Demo key={d.id} demo={d} />
           ))}
         </section>
       )}
-
-      <section className="wrap section">
-        <h2>Skill</h2>
-        <div className="grid-2">
-          {p.skills.map((s) => (
-            <article key={s.name} className="card">
-              <h3>
-                <code>{s.name}</code>
-              </h3>
-              <p className="muted">{s.summary}</p>
-            </article>
-          ))}
-        </div>
-      </section>
 
       <section className="wrap section">
         <details>
@@ -190,45 +172,47 @@ export default function ProjectDetail() {
 
       {install && (
         <section id="try" className="wrap section">
-          <h2>직접 써보기</h2>
-          <p className="muted section-note">{install.note}</p>
-          <ol className="steps">
-            {install.key && (
+          <details>
+            <summary><h2>직접 써보기</h2></summary>
+            <p className="muted section-note">{install.note}</p>
+            <ol className="steps">
+              {install.key && (
+                <li>
+                  <h3>공공데이터포털 인증키 발급 (무료)</h3>
+                  <p className="muted">{install.key.body}</p>
+                  <ul className="chips">
+                    {install.key.links.map((l) => (
+                      <li key={l.url}>
+                        <a href={l.url}>{l.label} ↗</a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              )}
               <li>
-                <h3>공공데이터포털 인증키 발급 (무료)</h3>
-                <p className="muted">{install.key.body}</p>
-                <ul className="chips">
-                  {install.key.links.map((l) => (
-                    <li key={l.url}>
-                      <a href={l.url}>{l.label} ↗</a>
+                <h3>Claude Code에 플러그인 설치</h3>
+                <p className="muted">{install.claudeCode.body}</p>
+                <CodeBlock code={install.claudeCode.code} />
+                <details>
+                  <summary>Claude Desktop, Cursor 등 다른 클라이언트</summary>
+                  <p className="muted">{install.otherClients.body}</p>
+                  <CodeBlock code={install.otherClients.code} />
+                </details>
+              </li>
+              <li>
+                <h3>이렇게 물어보세요</h3>
+                <p className="muted">{install.promptsNote}</p>
+                <ul className="prompts">
+                  {install.prompts.map((q) => (
+                    <li key={q}>
+                      <span>{q}</span>
+                      <CopyButton text={q} />
                     </li>
                   ))}
                 </ul>
               </li>
-            )}
-            <li>
-              <h3>Claude Code에 플러그인 설치</h3>
-              <p className="muted">{install.claudeCode.body}</p>
-              <CodeBlock code={install.claudeCode.code} />
-              <details>
-                <summary>Claude Desktop, Cursor 등 다른 클라이언트</summary>
-                <p className="muted">{install.otherClients.body}</p>
-                <CodeBlock code={install.otherClients.code} />
-              </details>
-            </li>
-            <li>
-              <h3>이렇게 물어보세요</h3>
-              <p className="muted">{install.promptsNote}</p>
-              <ul className="prompts">
-                {install.prompts.map((q) => (
-                  <li key={q}>
-                    <span>{q}</span>
-                    <CopyButton text={q} />
-                  </li>
-                ))}
-              </ul>
-            </li>
-          </ol>
+            </ol>
+          </details>
         </section>
       )}
     </main>

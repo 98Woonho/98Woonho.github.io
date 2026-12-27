@@ -50,7 +50,7 @@ export const skills = [
   },
   {
     group: "AI · 에이전트 도구",
-    items: ["Claude Code", "frontend-design", "ponytail", "CLAUDE.md", "MCP SDK", "Spring AI", "JSqlParser", "Claude Skill"],
+    items: ["Claude Code", "MCP SDK", "Spring AI"],
   },
   {
     group: "운영 · 배포",
@@ -113,7 +113,6 @@ export const workProjects = [
     kind: "웹 · 사내 프로젝트",
     summary: "MiPlatform 기반 ERP를 개발·유지보수하고, 업무 화면과 웹메일을 웹으로 전환합니다.",
     role: "ERP 기능 개발·유지보수, 웹 업무 화면·웹메일 구현, 인증·보안 개선",
-    development: "MiPlatform 작업은 직접 개발·유지보수했습니다. 웹 ERP 구현에는 주로 Claude Code를 활용하며, 기능과 UI를 직접 확인하고 요구사항에 맞게 수정·검증합니다.",
     // 카드에는 앞의 5개만 보여준다
     tech: ["Java", "Spring Boot", "React", "Oracle", "MiPlatform", "TypeScript", "MyBatis", "Servlet"],
     flows: [
@@ -146,7 +145,7 @@ export const workProjects = [
         rows: rows(
           "두 ERP가 같은 사용자 테이블의 평문 비밀번호를 사용해, 한쪽만 바꾸면 다른 쪽에서 로그인할 수 없었습니다.",
           "두 ERP의 저장·검증 경로를 BCrypt 해시로 함께 변경했습니다. 컬럼 길이를 늘리고 평문 계정만 일괄 변환했습니다.",
-          "모든 계정이 해시로 저장됐고, 전환 후 두 ERP에서 로그인과 비밀번호 변경이 정상 동작하는 것을 확인했습니다.",
+          "모든 계정이 해시로 저장됐고, 전환 후 두 ERP에서 로그인과 비밀번호 변경이 정상 동작하는 것을 확인했습니다. 사전 공지와 DB 백업 후 미사용 시간대에 배포했고, 로그인 관련 문의는 없었습니다.",
         ),
       },
       {
@@ -184,7 +183,6 @@ export const workProjects = [
     kind: "모바일 · 사내 프로젝트",
     summary: "기존 ERP 기능을 모바일로 제공하는 Flutter 앱과 Spring Boot 서버를 개발합니다.",
     role: "앱·서버 개발, ERP 연동, 배포와 장애 대응",
-    development: "앱과 서버 구현에 주로 Claude Code를 활용합니다. 에이전트의 검증 이후에도 기능과 UI를 직접 확인하고, 요청한 동작과 화면에 맞게 수정·검증합니다.",
     tech: ["Flutter", "Spring Boot", "Oracle", "FCM", "Riverpod", "Dart", "Accordion", "Nginx", "Rocky Linux"],
     flows: [
       {
@@ -236,7 +234,7 @@ export const workProjects = [
         body: "Accordion으로 앱 서버를 배포하고, 솔루션 내 Nginx의 프록시 설정을 관리합니다.",
       },
     ],
-    validation: "현재 개발·내부 테스트 중이며, 테스트 인원은 1명입니다.",
+    validation: "현재 개발·내부 테스트 중입니다.",
   },
   {
     id: "data-integration",

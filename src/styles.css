@@ -86,18 +86,16 @@ p { margin: 0 0 12px; }
 .badge.live::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 
 /* 첫 화면: 큰 문장과 짧은 소개, 그 외의 요소는 조용하게. */
-.hero { display: grid; grid-template-columns: 1.2fr 1fr; column-gap: 70px; padding-top: 91px; }
+.hero { display: grid; grid-template-columns: 1.2fr 1fr; column-gap: 70px; align-items: center; padding-top: 91px; }
 .hero-role { margin-bottom: 28px; color: var(--muted); font-size: var(--fs-md); letter-spacing: -.01em; }
 .hero h1 { font-size: clamp(2.7rem, 4.45vw, 4.25rem); font-weight: 600; letter-spacing: -.065em; line-height: 1.24; }
 .hero h1 span { display: block; }
-.hero-actions { display: flex; align-items: center; gap: 28px; margin-top: 38px; }
-.hero-aside { padding-top: 4px; align-self: end; }
-.hero-description { margin: 0; color: var(--muted); font-size: var(--fs-md); line-height: 1.9; }
+.hero-actions { display: flex; align-items: center; gap: 28px; margin-top: 30px; }
+.hero-description { margin: 26px 0 0; color: var(--muted); font-size: var(--fs-md); line-height: 1.9; }
 /* 첫 화면에서 바로 확인할 수 있는 대표 성과. 각 줄은 해당 사례로 이동한다. */
-.hero-proof { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 48px 0 0; padding: 0; list-style: none; border-block: 1px solid var(--line); }
-.hero-proof li + li { border-left: 1px solid var(--line); }
-.hero-proof a { display: block; height: 100%; padding: 24px 28px 26px; color: var(--text); font-size: 1.05rem; font-weight: 550; line-height: 1.55; letter-spacing: -.025em; text-decoration: none; }
-.hero-proof li:first-child a { padding-left: 0; }
+.hero-proof { margin: 0; padding: 0; list-style: none; border-block: 1px solid var(--line); }
+.hero-proof li + li { border-top: 1px solid var(--line); }
+.hero-proof a { display: block; padding: 24px 0 26px; color: var(--text); font-size: 1.05rem; font-weight: 550; line-height: 1.55; letter-spacing: -.025em; text-decoration: none; }
 .hero-proof a:hover { text-decoration: underline; text-decoration-color: var(--accent); }
 .hero-proof span { display: block; margin-bottom: 8px; color: var(--accent-text); font-size: var(--fs-xs); font-weight: 550; letter-spacing: 0; }
 
@@ -238,7 +236,6 @@ details summary { margin-bottom: 16px; color: var(--muted); cursor: pointer; }
 
 @media (min-width: 1500px) {
   .hero { padding-top: 110px; }
-  .hero-proof { margin-top: 64px; }
 }
 @media (max-width: 1100px) {
   .wrap { width: calc(100% - 72px); }
@@ -259,14 +256,12 @@ details summary { margin-bottom: 16px; color: var(--muted); cursor: pointer; }
   .section-note { margin-top: 14px; }
   .nav nav { gap: 18px; }
   .nav .nav-gh { display: none; }
-  .hero { grid-template-columns: 1.15fr 1fr; column-gap: 26px; padding-top: 62px; }
+  .hero { display: block; padding-top: 62px; }
   .hero h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
   .hero-role { margin-bottom: 22px; }
-  .hero-description { font-size: var(--fs-xs); }
   .desktop-break { display: none; }
-  .hero-proof { grid-template-columns: 1fr; margin-top: 54px; }
-  .hero-proof li + li { border-left: 0; border-top: 1px solid var(--line); }
-  .hero-proof a, .hero-proof li:first-child a { padding: 18px 0; }
+  .hero-proof { margin-top: 48px; }
+  .hero-proof a { padding: 18px 0; }
   .work-project { gap: 28px; }
   .featured { grid-template-columns: 1fr 1.1fr; gap: 30px; }
   .tools-section { margin-top: 88px; padding-block: 64px; }
@@ -288,11 +283,10 @@ details summary { margin-bottom: 16px; color: var(--muted); cursor: pointer; }
   .nav-actions { grid-column: 2; grid-row: 1; }
   .theme-toggle { width: 34px; height: 34px; }
   .section { padding-top: 72px; }
-  .hero { display: block; padding-top: 49px; }
+  .hero { padding-top: 49px; }
   .hero h1 { font-size: clamp(2.45rem, 8.6vw, 3.2rem); }
   .hero-actions { margin-top: 30px; }
-  .hero-aside { padding-top: 30px; }
-  .hero-description { max-width: 32ch; margin: 0; font-size: var(--fs-md); }
+  .hero-description { max-width: 32ch; }
   .hero-proof { margin-top: 36px; }
   .hero-proof a { font-size: 1rem; }
   .work-project { grid-template-columns: 1fr; gap: 14px; padding-block: 26px; }
