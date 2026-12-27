@@ -9,8 +9,6 @@ export const profile = {
   headline: ["서비스를 개발하고,", "데이터와 시스템을", "연결합니다."],
   email: "9woonho8@gmail.com",
   github: "https://github.com/98Woonho",
-  // 이력서 PDF. public/ 에 파일을 넣고 경로를 적으면 첫 화면과 메뉴에 '이력서' 버튼이 생긴다 (예: "/resume.pdf")
-  resume: "/resume.pdf",
   // 첫 화면 하단에 보여줄 대표 성과. 문구는 각 사례 내용에서 가져오고, to 는 사례 위치로 연결한다.
   proof: [
     { label: "업무 자동화", text: "매일 옮겨 적던 사이트 데이터를 ERP 서버가 자동으로 수집·저장", to: "/work/erp#case-auto" },

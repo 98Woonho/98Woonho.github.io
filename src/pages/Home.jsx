@@ -181,9 +181,6 @@ export default function Home() {
         <div className="contact-links">
           <a className="contact-email" href={`mailto:${profile.email}`}>{profile.email}</a>
           <a className="text-link" href={profile.github}>GitHub</a>
-          {profile.resume && (
-            <a className="text-link" href={profile.resume} target="_blank" rel="noopener">이력서 PDF</a>
-          )}
         </div>
       </section>
     </main>

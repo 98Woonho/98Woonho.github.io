@@ -33,11 +33,6 @@ export default function Nav() {
           </a>
         </nav>
         <div className="nav-actions">
-          {profile.resume && (
-            <a className="btn small primary" href={profile.resume} target="_blank" rel="noopener">
-              이력서
-            </a>
-          )}
           <ThemeToggle />
         </div>
       </div>
