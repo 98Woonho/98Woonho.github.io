@@ -6,7 +6,6 @@ import ScrollProgress from "./ScrollProgress.jsx";
 
 const links = [
   ["projects", "프로젝트"],
-  ["approach", "AI 활용 역량"],
   ["experience", "경력"],
   ["skills", "기술"],
   ["contact", "연락"],

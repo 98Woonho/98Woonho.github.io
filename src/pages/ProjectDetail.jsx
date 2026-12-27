@@ -47,7 +47,7 @@ export default function ProjectDetail() {
           </div>
           <div>
             <dt>개발·검증</dt>
-            <dd>{p.development} <Link to="/#approach">AI 활용 역량 보기</Link></dd>
+            <dd>{p.development}</dd>
           </div>
         </dl>
         <div className="cta">
@@ -106,81 +106,85 @@ export default function ProjectDetail() {
       </section>
 
       <section className="wrap section">
-        <h2>MCP 도구 {p.toolCount}개</h2>
-        <p className="muted section-note">npm에 배포된 MCP 서버에서 제공하는 도구 목록입니다.</p>
-        <div className="table-wrap">
-          <table className="tools">
-            <thead>
-              <tr>
-                <th>분류</th>
-                <th>도구</th>
-                <th>하는 일</th>
-              </tr>
-            </thead>
-            <tbody>
-              {p.tools.flatMap((g) =>
-                g.items.map((t, i) => (
-                  <tr key={t.name}>
-                    <td className="group">{i === 0 ? g.group : ""}</td>
-                    <td>
-                      <code>{t.name}</code>
-                      <span className="title">{t.title}</span>
-                    </td>
-                    <td>{t.summary}</td>
-                  </tr>
-                )),
-              )}
-            </tbody>
-          </table>
-        </div>
+        <details>
+          <summary><h2>MCP 도구 {p.toolCount}개</h2></summary>
+          <p className="muted section-note">npm에 배포된 MCP 서버에서 제공하는 도구 목록입니다.</p>
+          <div className="table-wrap">
+            <table className="tools">
+              <thead>
+                <tr>
+                  <th>분류</th>
+                  <th>도구</th>
+                  <th>하는 일</th>
+                </tr>
+              </thead>
+              <tbody>
+                {p.tools.flatMap((g) =>
+                  g.items.map((t, i) => (
+                    <tr key={t.name}>
+                      <td className="group">{i === 0 ? g.group : ""}</td>
+                      <td>
+                        <code>{t.name}</code>
+                        <span className="title">{t.title}</span>
+                      </td>
+                      <td>{t.summary}</td>
+                    </tr>
+                  )),
+                )}
+              </tbody>
+            </table>
+          </div>
+        </details>
       </section>
 
       {quality && (
         <section className="wrap section">
-          <h2>품질 검증</h2>
-          {quality.conditions && <p className="muted section-note">{quality.conditions}</p>}
-          {quality.metrics.length > 0 && <div className="grid-3">
-            {quality.metrics.map((m) => (
-              <article key={m.value} className="card metric">
-                <b>{m.value}</b>
-                <p className="muted">{m.body}</p>
-              </article>
-            ))}
-          </div>}
-          {quality.comparison && (
-            <div style={{ marginTop: 24 }}>
-              <div className="table-wrap">
-                <table className="evaluation-table" aria-describedby="evaluation-note">
-                  <caption>{quality.comparison.title}</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col">지표</th>
-                      <th scope="col">Skill 있음</th>
-                      <th scope="col">Skill 없음</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {quality.comparison.rows.map((row) => (
-                      <tr key={row.label}>
-                        <th scope="row">{row.label}</th>
-                        <td>{row.withSkills}</td>
-                        <td>{row.withoutSkills}</td>
+          <details>
+            <summary><h2>품질 검증</h2></summary>
+            {quality.conditions && <p className="muted section-note">{quality.conditions}</p>}
+            {quality.metrics.length > 0 && <div className="grid-3">
+              {quality.metrics.map((m) => (
+                <article key={m.value} className="card metric">
+                  <b>{m.value}</b>
+                  <p className="muted">{m.body}</p>
+                </article>
+              ))}
+            </div>}
+            {quality.comparison && (
+              <div style={{ marginTop: 24 }}>
+                <div className="table-wrap">
+                  <table className="evaluation-table" aria-describedby="evaluation-note">
+                    <caption>{quality.comparison.title}</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">지표</th>
+                        <th scope="col">Skill 있음</th>
+                        <th scope="col">Skill 없음</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {quality.comparison.rows.map((row) => (
+                        <tr key={row.label}>
+                          <th scope="row">{row.label}</th>
+                          <td>{row.withSkills}</td>
+                          <td>{row.withoutSkills}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p id="evaluation-note" className="muted section-note">{quality.comparison.note}</p>
               </div>
-              <p id="evaluation-note" className="muted section-note">{quality.comparison.note}</p>
-            </div>
-          )}
-          {quality.caseStudy && (
-            <div className="cases" style={{ marginTop: 24 }}>
-              <CaseCard c={quality.caseStudy} n={1} showNo={false} />
-            </div>
-          )}
-          <p className="muted section-note">
-            {quality.note} <a href={quality.link}>{quality.linkLabel || "README에서 보기"}</a>
-          </p>
+            )}
+            {quality.caseStudy && (
+              <div className="cases" style={{ marginTop: 24 }}>
+                <CaseCard c={quality.caseStudy} n={1} showNo={false} />
+              </div>
+            )}
+            <p className="muted section-note">
+              {quality.note} <a href={quality.link}>{quality.linkLabel || "README에서 보기"}</a>
+            </p>
+          </details>
         </section>
       )}
 

@@ -39,7 +39,7 @@ npm run build            # dist/ 생성 (경로별 index.html, 404.html 포함)
 
 ```
 src/
-  data/profile.js        # 소개 문구, 경력, 기술, 웹 프로젝트 (여기서 고치면 됨)
+  data/profile.js        # 소개 문구, 실무 프로젝트, 경력, 기술 (여기서 고치면 됨)
   pages/Home.jsx         # 메인 (소개, 프로젝트, 경력, 기술, 연락)
   pages/ProjectDetail.jsx # MCP·Skill 프로젝트 상세 (/projects/:id)
   components/            # 메뉴, 데모 재생, 복사 버튼
